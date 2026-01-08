@@ -1,0 +1,192 @@
+<!-- Debug Panel - Full Width -->
+<div class="fixed bottom-0 left-0 w-full bg-red-100 border-b-2 border-red-300 p-2 text-xs font-mono z-[9999] shadow-md   ">
+  <div class="flex flex-wrap gap-4 items-center">
+    <div class="bg-red-200 px-2 py-1 rounded">
+      <strong>Role:</strong> {{ currentUser?.role || 'NOT SET' }}
+    </div>
+    <div class="bg-blue-200 px-2 py-1 rounded">
+      <strong>User:</strong> {{ currentUser?.username || 'NOT SET' }}
+    </div>
+    <div class="bg-green-200 px-2 py-1 rounded">
+      <strong>Company:</strong> {{ currentUser?.companyId || 'NOT SET' }}
+    </div>
+    <div class="bg-yellow-200 px-2 py-1 rounded">
+      <strong>Token:</strong> {{ getDebugToken() }}
+    </div>
+    <div class="bg-purple-200 px-2 py-1 rounded">
+      <strong>Menu Items:</strong> {{ menuItems.length }}
+    </div>
+    <div class="bg-orange-200 px-2 py-1 rounded max-w-md truncate">
+      <strong>JWT:</strong> {{ getJWTPayload() }}
+    </div>
+  </div>
+</div>
+
+<!-- Main Container -->
+<div class="flex min-h-screen bg-gray-100" [class.layout-sidebar-collapsed]="sidebarCollapsed">
+  
+  <!-- Sidebar -->
+  <div class="layout-sidebar fixed left-0 top-0 h-screen bg-white border-r border-gray-200 flex flex-col z-[999] shadow-lg transition-all" 
+       [class.w-80]="!sidebarCollapsed" 
+       [class.w-20]="sidebarCollapsed"
+       [class.sidebar-collapsed]="sidebarCollapsed">
+    
+    <!-- Logo Section -->
+    <div class="border-b border-gray-200 min-h-[70px] flex items-center justify-center" [class.px-6]="!sidebarCollapsed" [class.px-2]="sidebarCollapsed" [class.py-6]="true">
+      <a routerLink="/home" class="flex items-center gap-3 no-underline text-gray-600 hover:text-gray-800 transition-all">
+        <i class="pi pi-chart-line text-3xl text-gray-600"></i>
+        <span class="text-xl font-bold text-gray-700" *ngIf="!sidebarCollapsed">Sistema Gestão</span>
+      </a>
+    </div>
+    
+    <!-- Navigation Menu -->
+    <div class="flex-1 overflow-y-auto overflow-x-hidden py-4">
+      <p-menu 
+        [model]="menuItems" 
+        styleClass="sidebar-menu-custom border-0 bg-transparent w-full"
+        *ngIf="!sidebarCollapsed">
+      </p-menu>
+      
+      <div class="flex flex-col gap-2 px-2" *ngIf="sidebarCollapsed">
+        <div class="flex justify-center py-2 cursor-pointer hover:bg-gray-50 rounded transition-colors" 
+             *ngFor="let item of collapsedMenuItems" 
+             (click)="navigateToRoute(item.routerLink)"
+             [title]="item.title">
+          <p-avatar 
+            [icon]="item.icon" 
+            shape="circle">
+          </p-avatar>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Sidebar Footer -->
+    <div class="border-t border-gray-200">
+      <!-- User Profile with Dropdown Menu -->
+      <div class="px-6 py-4 cursor-pointer hover:bg-gray-50 transition-colors" (click)="toggleProfileMenu($event)">
+        <div class="flex items-center gap-3" *ngIf="!sidebarCollapsed">
+          <p-avatar 
+            icon="pi pi-user" 
+            styleClass="avatar-gray"
+            shape="circle">
+          </p-avatar>
+          <div class="flex-1 min-w-0">
+            <div class="font-semibold text-sm text-gray-800 whitespace-nowrap overflow-hidden text-ellipsis">{{ userName }}</div>
+            <div class="text-xs text-gray-500">{{ userRole }}</div>
+          </div>
+          <i class="pi pi-angle-down text-gray-500"></i>
+        </div>
+        <div class="flex justify-center" *ngIf="sidebarCollapsed">
+          <p-avatar 
+            icon="pi pi-user" 
+            styleClass="avatar-gray"
+            shape="circle">
+          </p-avatar>
+        </div>
+      </div>
+      
+      <!-- Profile Dropdown Menu -->
+      <p-menu 
+        #profileMenu 
+        [model]="profileMenuItems" 
+        [popup]="true"
+        styleClass="profile-menu">
+      </p-menu>
+    </div>
+  </div>
+  
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-h-screen transition-all" 
+       [class.ml-80]="!sidebarCollapsed" 
+       [class.ml-20]="sidebarCollapsed">
+    
+    <!-- Top bar -->
+    <div class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between min-h-[70px] sticky top-0 z-[998] shadow-sm">
+      <div class="flex items-center gap-4">
+        <!-- Menu Toggle Button -->
+        <p-button 
+          icon="pi pi-bars"
+          [rounded]="true"
+          [text]="true"
+          severity="secondary"
+          (onClick)="toggleSidebar()">
+        </p-button>
+        
+        <!-- Breadcrumb / Page Title -->
+        <div>
+          <h2 class="text-2xl font-semibold text-gray-700 m-0">Home</h2>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2">
+        <!-- Search -->
+        <p-button 
+          icon="pi pi-search"
+          [rounded]="true"
+          [text]="true"
+          severity="secondary">
+        </p-button>
+        
+        <!-- Notifications -->
+        <p-button 
+          icon="pi pi-bell"
+          [rounded]="true"
+          [text]="true"
+          severity="secondary"
+          badge="3"
+          badgeClass="p-badge-danger">
+        </p-button>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="flex-1 p-8 bg-gray-50">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  
+  <!-- Mobile Mask Overlay -->
+  <div class="fixed top-0 left-0 w-full h-full bg-black/40 z-[998] hidden" 
+       *ngIf="!sidebarCollapsed"
+       (click)="toggleSidebar()">
+  </div>
+</div>
+
+<!-- Responsive styles in component CSS -->
+<style>
+@media (max-width: 991px) {
+  .layout-sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .layout-sidebar-collapsed .layout-sidebar {
+    transform: translateX(0);
+  }
+  
+  .flex-1.flex.flex-col {
+    margin-left: 0 !important;
+  }
+  
+  .fixed.top-0.left-0.w-full.h-full {
+    display: block !important;
+  }
+  
+  .layout-sidebar-collapsed .fixed.top-0.left-0.w-full.h-full {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .bg-white.border-b {
+    padding: 0.75rem 1rem;
+  }
+  
+  h2 {
+    font-size: 1.25rem;
+  }
+  
+  .flex-1.p-8 {
+    padding: 1rem;
+  }
+}
+</style>

@@ -1,0 +1,95 @@
+<div class="dashboard-container p-4">
+  <h1 class="text-3xl font-bold mb-4">Dashboard do Parceiro</h1>
+
+  <!-- Cards de Resumo -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+    <p-card>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm">Total de Vendas</p>
+          <h3 class="text-2xl font-bold">R$ 45.890,00</h3>
+        </div>
+        <i class="pi pi-shopping-cart text-4xl text-primary-600"></i>
+      </div>
+    </p-card>
+
+    <p-card>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm">Pedidos do Mês</p>
+          <h3 class="text-2xl font-bold">128</h3>
+        </div>
+        <i class="pi pi-chart-line text-4xl text-primary-600"></i>
+      </div>
+    </p-card>
+
+    <p-card>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm">Clientes Ativos</p>
+          <h3 class="text-2xl font-bold">34</h3>
+        </div>
+        <i class="pi pi-users text-4xl text-primary-600"></i>
+      </div>
+    </p-card>
+  </div>
+
+  <!-- Gráfico e Tabela -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <p-card header="Vendas Mensais">
+      <p-chart type="line" [data]="salesData"></p-chart>
+    </p-card>
+
+    <p-card header="Pedidos Recentes">
+      <p-table [value]="recentOrders" [tableStyle]="{ 'min-width': '100%' }">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Valor</th>
+            <th>Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-order>
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.cliente }}</td>
+            <td>{{ order.valor }}</td>
+            <td>
+              <span 
+                [class]="order.status === 'Aprovado' ? 'badge-success' : 'badge-warning'"
+                class="px-2 py-1 rounded text-xs">
+                {{ order.status }}
+              </span>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+
+  <!-- Ações Rápidas -->
+  <div class="mt-4">
+    <p-card header="Ações Rápidas">
+      <div class="flex gap-3 flex-wrap">
+        <p-button 
+          label="Novo Pedido" 
+          icon="pi pi-plus" 
+          routerLink="/sales-order">
+        </p-button>
+        <p-button 
+          label="Novo Cliente" 
+          icon="pi pi-user-plus" 
+          severity="secondary"
+          routerLink="/business-partner">
+        </p-button>
+        <p-button 
+          label="Ver Todos Pedidos" 
+          icon="pi pi-list" 
+          severity="help"
+          routerLink="/sales-list">
+        </p-button>
+      </div>
+    </p-card>
+  </div>
+</div>

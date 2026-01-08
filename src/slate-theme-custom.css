@@ -1,0 +1,296 @@
+/* Customizações adicionais para o tema Slate */
+
+/* Variáveis CSS customizadas para paleta Slate */
+:root {
+  /* Slate color palette - cores manuais para garantir consistência */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+}
+
+/* Estilos para modo claro */
+html:not(.app-dark) {
+  --body-bg: #ffffff;
+  --text-color: var(--slate-900);
+  --border-color: var(--slate-200);
+  --card-bg: var(--slate-50);
+}
+
+/* Estilos para modo escuro */
+html.app-dark {
+  --body-bg: var(--slate-900);
+  --text-color: var(--slate-100);
+  --border-color: var(--slate-700);
+  --card-bg: var(--slate-800);
+}
+
+html.app-dark body {
+  background-color: var(--slate-900) !important;
+  color: var(--slate-100) !important;
+}
+
+/* Customizações específicas para formulários */
+.p-inputtext:focus {
+  border-color: var(--slate-600) !important;
+  box-shadow: 0 0 0 1px var(--slate-600) !important;
+}
+
+html.app-dark .p-inputtext {
+  background: var(--slate-800) !important;
+  border-color: var(--slate-700) !important;
+  color: var(--slate-100) !important;
+}
+
+html.app-dark .p-inputtext:focus {
+  border-color: var(--slate-500) !important;
+  box-shadow: 0 0 0 1px var(--slate-500) !important;
+}
+
+.p-button.btn-primary {
+  background: var(--slate-700) !important;
+  border-color: var(--slate-700) !important;
+}
+
+.p-button.btn-primary:hover {
+  background: var(--slate-800) !important;
+  border-color: var(--slate-800) !important;
+}
+
+html.app-dark .p-button.btn-primary {
+  background: var(--slate-600) !important;
+  border-color: var(--slate-600) !important;
+}
+
+html.app-dark .p-button.btn-primary:hover {
+  background: var(--slate-500) !important;
+  border-color: var(--slate-500) !important;
+}
+
+/* Customizações para cards */
+.p-card {
+  background: var(--slate-50) !important;
+  border: 1px solid var(--slate-200) !important;
+}
+
+html.app-dark .p-card {
+  background: var(--slate-800) !important;
+  border: 1px solid var(--slate-700) !important;
+}
+
+/* Customizações para headers */
+.hero-section h1,
+.hero-section h2 {
+  color: var(--slate-900) !important;
+}
+
+html.app-dark .hero-section h1,
+html.app-dark .hero-section h2 {
+  color: var(--slate-100) !important;
+}
+
+/* Customizações para links */
+a, .text-primary {
+  color: var(--slate-700) !important;
+}
+
+a:hover {
+  color: var(--slate-900) !important;
+}
+
+html.app-dark a,
+html.app-dark .text-primary {
+  color: var(--slate-300) !important;
+}
+
+html.app-dark a:hover {
+  color: var(--slate-100) !important;
+}
+
+/* Melhorias no contraste para textos */
+.p-card-content {
+  color: var(--slate-800) !important;
+}
+
+html.app-dark .p-card-content {
+  color: var(--slate-200) !important;
+}
+
+label {
+  color: var(--slate-700) !important;
+  font-weight: 500;
+}
+
+html.app-dark label {
+  color: var(--slate-300) !important;
+}
+
+/* Customizações para tabelas se houver */
+.p-datatable .p-datatable-header {
+  background: var(--slate-100) !important;
+  border-color: var(--slate-300) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+  border-color: var(--slate-200) !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--slate-50) !important;
+}
+
+html.app-dark .p-datatable .p-datatable-header {
+  background: var(--slate-800) !important;
+  border-color: var(--slate-700) !important;
+}
+
+html.app-dark .p-datatable .p-datatable-tbody > tr {
+  border-color: var(--slate-700) !important;
+}
+
+html.app-dark .p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--slate-800) !important;
+}
+
+/* Customizações para navegação */
+.navbar, .p-menubar {
+  background: var(--slate-800) !important;
+  border-color: var(--slate-700) !important;
+}
+
+.navbar a, .p-menubar .p-menuitem-link {
+  color: var(--slate-100) !important;
+}
+
+.navbar a:hover, .p-menubar .p-menuitem-link:hover {
+  color: var(--slate-50) !important;
+  background: var(--slate-700) !important;
+}
+
+/* Melhorias em dropdowns */
+.p-dropdown {
+  border-color: var(--slate-300) !important;
+}
+
+.p-dropdown:focus {
+  border-color: var(--slate-600) !important;
+  box-shadow: 0 0 0 1px var(--slate-600) !important;
+}
+
+.p-dropdown-panel {
+  background: var(--slate-50) !important;
+  border-color: var(--slate-300) !important;
+}
+
+.p-dropdown-item:hover {
+  background: var(--slate-100) !important;
+}
+
+html.app-dark .p-dropdown {
+  background: var(--slate-800) !important;
+  border-color: var(--slate-700) !important;
+  color: var(--slate-200) !important;
+}
+
+html.app-dark .p-dropdown:focus {
+  border-color: var(--slate-500) !important;
+  box-shadow: 0 0 0 1px var(--slate-500) !important;
+}
+
+html.app-dark .p-dropdown-panel {
+  background: var(--slate-800) !important;
+  border-color: var(--slate-700) !important;
+}
+
+html.app-dark .p-dropdown-item:hover {
+  background: var(--slate-700) !important;
+}
+
+/* Customizações para mensagens/alertas */
+.p-message.p-message-info {
+  background: var(--slate-100) !important;
+  border-color: var(--slate-400) !important;
+  color: var(--slate-800) !important;
+}
+
+.p-message.p-message-error {
+  background: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #dc2626 !important;
+}
+
+.p-message.p-message-success {
+  background: #f0fdf4 !important;
+  border-color: #86efac !important;
+  color: #16a34a !important;
+}
+
+html.app-dark .p-message.p-message-info {
+  background: var(--slate-800) !important;
+  border-color: var(--slate-600) !important;
+  color: var(--slate-200) !important;
+}
+
+/* Estilos para botões secundários */
+.p-button.p-button-outlined {
+  border-color: var(--slate-600) !important;
+  color: var(--slate-700) !important;
+}
+
+.p-button.p-button-outlined:hover {
+  background: var(--slate-100) !important;
+  border-color: var(--slate-700) !important;
+  color: var(--slate-800) !important;
+}
+
+html.app-dark .p-button.p-button-outlined {
+  border-color: var(--slate-500) !important;
+  color: var(--slate-300) !important;
+}
+
+html.app-dark .p-button.p-button-outlined:hover {
+  background: var(--slate-700) !important;
+  border-color: var(--slate-400) !important;
+  color: var(--slate-200) !important;
+}
+
+/* Melhorias de acessibilidade com foco */
+*:focus {
+  outline: 2px solid var(--slate-600) !important;
+  outline-offset: 2px !important;
+}
+
+.p-component:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--slate-600) !important;
+}
+
+html.app-dark *:focus {
+  outline: 2px solid var(--slate-400) !important;
+}
+
+html.app-dark .p-component:focus {
+  box-shadow: 0 0 0 2px var(--slate-400) !important;
+}
+
+/* Melhorias para sidebar em modo escuro */
+html.app-dark .p-sidebar {
+  background: var(--slate-900) !important;
+  border-color: var(--slate-700) !important;
+}
+
+html.app-dark .p-sidebar .p-sidebar-content {
+  background: var(--slate-900) !important;
+}
+
+/* Transições suaves para mudança de tema */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}

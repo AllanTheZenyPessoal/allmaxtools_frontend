@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+/dist/
+/tmp/
+/out-tsc/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Environment files (SECURITY: never commit real credentials)
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+!.env.example
+
+# Generated environment files (auto-generated from .env)
+src/environments/environment.development.ts
+src/environments/environment.production.ts
+src/environments/environment.ts
+
+# API request files with tokens (development only)
+frontend_requests.json
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Angular cache
+.angular/
+
+# Build outputs
+/dist/
+*.tgz
+.sass-cache/
+connect.lock
+coverage/
+libpeerconnection.log
+testem.log
+typings/

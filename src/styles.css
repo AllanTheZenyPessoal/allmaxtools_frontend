@@ -1,0 +1,444 @@
+/* PrimeIcons (from node_modules) - must come before Tailwind */
+@import "primeicons/primeicons.css";
+
+/* Tailwind CSS Base Layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* You can add global styles to this file, and also import other style files */
+@layer base {
+  * {
+    @apply font-sans;
+  }
+  
+  html, body {
+    @apply h-full w-full m-0 p-0 bg-white;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Custom Component Styles using Tailwind */
+@layer components {
+  .input-label {
+    @apply text-base font-medium;
+  }
+}
+
+/* Global PrimeNG Component Styling */
+.p-component {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* PrimeNG Password */
+.p-password {
+  display: block;
+  width: 100%;
+}
+
+.p-password input {
+  width: 100%;
+}
+
+/* PrimeNG v19 Base Styles - Essential for visibility */
+
+/* Base component visibility */
+.p-component {
+  display: inline-block;
+}
+
+.p-component * {
+  box-sizing: border-box;
+}
+
+/* Button base */
+.p-button {
+  display: inline-flex;
+  cursor: pointer;
+  user-select: none;
+  align-items: center;
+  vertical-align: bottom;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.p-button-label {
+  flex: 1 1 auto;
+}
+
+.p-button-icon-left {
+  order: -1;
+}
+
+.p-button .p-button-icon-left {
+  margin-right: 0.5rem;
+}
+
+.p-button .p-button-icon-right {
+  order: 1;
+  margin-left: 0.5rem;
+}
+
+.p-button-icon-only {
+  justify-content: center;
+}
+
+.p-button-icon-only .p-button-label {
+  visibility: hidden;
+  width: 0;
+  flex: 0 0 auto;
+}
+
+.p-button:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.p-button-loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.p-button-loading-icon {
+  position: absolute;
+}
+
+.p-fluid .p-button {
+  width: 100%;
+}
+
+.p-fluid .p-button-icon-only {
+  width: 3rem;
+}
+
+/* InputText base */
+.p-inputtext {
+  margin: 0;
+  display: inline-flex;
+  position: relative;
+}
+
+.p-fluid .p-inputtext {
+  display: flex;
+}
+
+/* Password base */
+.p-password {
+  position: relative;
+  display: inline-flex;
+}
+
+.p-password-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.p-password .p-password-panel {
+  min-width: 100%;
+}
+
+.p-password-meter {
+  height: 10px;
+  background: transparent;
+  position: relative;
+}
+
+.p-password-strength {
+  height: 100%;
+  width: 0%;
+  transition: width 1s ease-in-out;
+}
+
+.p-fluid .p-password {
+  display: flex;
+}
+
+/* Select/Dropdown base */
+.p-select {
+  display: inline-flex;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.p-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.p-select-label {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  flex: 1 1 auto;
+  width: 1%;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.p-select-label-empty {
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.p-select .p-select-overlay {
+  min-width: 100%;
+}
+
+.p-select-items-wrapper {
+  overflow: auto;
+}
+
+.p-select-item {
+  cursor: pointer;
+  font-weight: normal;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.p-select-items {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.p-select-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.p-fluid .p-select {
+  display: flex;
+}
+
+/* Checkbox base */
+.p-checkbox {
+  display: inline-flex;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: bottom;
+  position: relative;
+}
+
+.p-checkbox-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.p-checkbox .p-checkbox-box {
+  position: relative;
+}
+
+.p-checkbox .p-checkbox-input {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  z-index: 1;
+  outline: 0 none;
+  cursor: pointer;
+}
+
+/* Card base */
+.p-card {
+  position: relative;
+}
+
+.p-card-body {
+  padding: 0;
+}
+
+.p-card-header {
+  display: block;
+}
+
+.p-card-title {
+  display: block;
+}
+
+.p-card-content {
+  display: block;
+}
+
+.p-card-footer {
+  display: block;
+}
+
+/* Toast base */
+.p-toast {
+  position: fixed;
+  width: 25rem;
+}
+
+.p-toast-message-content {
+  display: flex;
+  align-items: flex-start;
+}
+
+.p-toast-message-text {
+  flex: 1 1 auto;
+}
+
+.p-toast-top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.p-toast-top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.p-toast-bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.p-toast-bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.p-toast-top-center {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.p-toast-bottom-center {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.p-toast-center {
+  left: 50%;
+  top: 50%;
+  min-width: 20vw;
+  transform: translate(-50%, -50%);
+}
+
+.p-toast-icon-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.p-toast-icon-close.p-link {
+  cursor: pointer;
+}
+
+/* Ripple Effect */
+.p-ripple {
+  overflow: hidden;
+  position: relative;
+}
+
+.p-ink {
+  display: block;
+  position: absolute;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 100%;
+  transform: scale(0);
+}
+
+.p-ink-active {
+  animation: ripple 0.4s linear;
+}
+
+@keyframes ripple {
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+/* Hidden utility */
+.p-hidden-accessible {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.p-hidden-accessible input,
+.p-hidden-accessible select {
+  transform: scale(0);
+}
+
+/* Link */
+.p-link {
+  text-align: left;
+  background-color: transparent;
+  margin: 0;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.p-link:disabled {
+  cursor: default;
+}
+
+/* Disabled state */
+.p-disabled,
+.p-disabled * {
+  cursor: default !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+.p-disabled {
+  opacity: 0.6;
+}
+
+/* Breadcrumb Styles */
+.p-breadcrumb {
+  background: transparent !important;
+  border: none !important;
+  padding: 0.5rem 0 !important;
+}
+
+.p-breadcrumb .p-menuitem-link {
+  color: #6b7280;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.p-breadcrumb .p-menuitem-link:hover {
+  color: #374151;
+}
+
+.p-breadcrumb .p-menuitem-link .p-menuitem-icon {
+  color: #6b7280;
+  margin-right: 0.5rem;
+}
+
+.p-breadcrumb .p-breadcrumb-chevron {
+  color: #9ca3af;
+  margin: 0 0.5rem;
+}
+
+.p-breadcrumb .p-menuitem:last-child .p-menuitem-link {
+  color: #111827;
+  font-weight: 500;
+}

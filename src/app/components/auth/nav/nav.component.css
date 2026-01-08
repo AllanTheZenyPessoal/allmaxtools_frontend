@@ -1,0 +1,157 @@
+/* Nav Component - Tailwind + PrimeNG Gray Theme */
+
+/* Layout uses Tailwind utility classes in the template */
+/* Only custom styles that can't be done with Tailwind are here */
+
+/* Sidebar transition for collapse */
+.layout-sidebar {
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* PrimeNG Menu customization for Gray theme */
+:host ::ng-deep .sidebar-menu-custom {
+  border: none !important;
+}
+
+:host ::ng-deep .sidebar-menu-custom .p-menuitem-link {
+  transition: all 0.2s ease-in-out !important;
+  border: none !important;
+  padding: 0.75rem 1.5rem !important;
+}
+
+:host ::ng-deep .sidebar-menu-custom .p-menuitem-link:hover {
+  background: #f3f4f6 !important;
+  color: #4b5563 !important;
+}
+
+:host ::ng-deep .sidebar-menu-custom .p-menuitem-link.router-link-active {
+  background: #f9fafb !important;
+  color: #4b5563 !important;
+  font-weight: 600 !important;
+}
+
+:host ::ng-deep .sidebar-menu-custom .p-menuitem-icon {
+  color: inherit !important;
+  margin-right: 0.75rem !important;
+  font-size: 1.25rem !important;
+  min-width: 1.5rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+:host ::ng-deep .sidebar-menu-custom .p-menuitem-text {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+:host ::ng-deep .sidebar-menu-custom .p-submenu-header {
+  color: #9ca3af !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 0.5rem 1.5rem !important;
+}
+
+:host ::ng-deep .sidebar-menu-custom .p-menuitem-separator {
+  border: none !important;
+  margin: 0.5rem 0 !important;
+}
+
+/* Submenu items - add left spacing/indentation */
+:host ::ng-deep .sidebar-menu-custom .p-submenu-list .p-menuitem-link {
+  padding-left: 3rem !important;
+}
+
+/* Collapsed sidebar - show only icons */
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-menuitem-link {
+  justify-content: center !important;
+  padding: 1rem !important;
+  border: none !important;
+  position: relative !important;
+}
+
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-menuitem-link:hover {
+  background: #f3f4f6 !important;
+}
+
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-menuitem-icon {
+  margin-right: 0 !important;
+  font-size: 1.25rem !important;
+  min-width: auto !important;
+  color: #6b7280 !important;
+}
+
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-menuitem-text {
+  display: none !important;
+  width: 0 !important;
+  overflow: hidden !important;
+}
+
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-submenu-header {
+  display: none !important;
+}
+
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-submenu-list {
+  display: none !important;
+}
+
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-toggleable-content {
+  display: none !important;
+}
+
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-submenu-icon {
+  display: none !important;
+}
+
+/* Ensure icons are visible in collapsed state */
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-menuitem .p-menuitem-icon {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Prevent icon hiding on hover in collapsed state */
+.sidebar-collapsed :host ::ng-deep .sidebar-menu-custom .p-menuitem-link:hover .p-menuitem-icon {
+  display: inline-flex !important;
+}
+
+/* Avatar Gray gradient */
+:host ::ng-deep .avatar-gray {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%) !important;
+  color: white !important;
+}
+
+/* Sidebar footer buttons - PrimeNG text buttons */
+:host ::ng-deep .border-t .p-button {
+  justify-content: flex-start !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Profile menu in sidebar footer */
+:host ::ng-deep .profile-menu {
+  min-width: 12rem !important;
+}
+
+:host ::ng-deep .profile-menu .p-menuitem-link {
+  transition: all 0.2s ease-in-out !important;
+}
+
+:host ::ng-deep .profile-menu .p-menuitem-link:hover {
+  background: #f3f4f6 !important;
+  color: #4b5563 !important;
+}
+
+/* Notification badge */
+:host ::ng-deep .notification-badge {
+  background: #4b5563 !important;
+}
+
+/* Topbar button hover states */
+:host ::ng-deep .layout-topbar .p-button-text:hover {
+  background: #f3f4f6 !important;
+  color: #4b5563 !important;
+}

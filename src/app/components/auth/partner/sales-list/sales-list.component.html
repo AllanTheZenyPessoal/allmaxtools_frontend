@@ -1,0 +1,180 @@
+<div class="sales-list-container space-y-3">
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <!-- Breadcrumb -->
+  <p-breadcrumb [model]="breadcrumbItems" [home]="breadcrumbHome" styleClass="mb-3 border-none bg-transparent"></p-breadcrumb>
+
+  <p-card styleClass="p-3 border-0 shadow-none">
+    <ng-template pTemplate="header">
+      <div class="flex items-center justify-between p-4">
+        <div class="flex items-center gap-3">
+          <i class="pi pi-list text-xl"></i>
+          <h2 class="text-xl font-semibold m-0">Lista de Pedidos de Venda</h2>
+        </div>
+        <p-button 
+          label="Novo Pedido" 
+          icon="pi pi-plus"
+          (onClick)="newOrder()">
+        </p-button>
+      </div>
+    </ng-template>
+
+    <!-- Filters -->
+    <div class="mb-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        
+        <!-- Date Range Filter -->
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-sm">Período</label>
+          <p-calendar 
+            [(ngModel)]="dateRange"
+            selectionMode="range"
+            [showIcon]="true"
+            dateFormat="dd/mm/yy"
+            placeholder="Selecione o período"
+            styleClass="w-full">
+          </p-calendar>
+        </div>
+
+        <!-- Business Partner Filter -->
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-sm">Parceiro de Negócio</label>
+          <p-dropdown 
+            [(ngModel)]="selectedBusinessPartner"
+            [options]="businessPartners" 
+            optionLabel="nome_fantasia" 
+            optionValue="id_business_partner"
+            placeholder="Todos os parceiros"
+            [showClear]="true"
+            [filter]="true"
+            styleClass="w-full">
+          </p-dropdown>
+        </div>
+
+        <!-- Created By Filter -->
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-sm">Criado por</label>
+          <p-dropdown 
+            [(ngModel)]="selectedCreatedBy"
+            [options]="users" 
+            optionLabel="username" 
+            optionValue="id"
+            placeholder="Todos os usuários"
+            [showClear]="true"
+            styleClass="w-full">
+          </p-dropdown>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex gap-2">
+          <p-button 
+            label="Filtrar" 
+            icon="pi pi-search"
+            (onClick)="applyFilters()"
+            styleClass="flex-1">
+          </p-button>
+          <p-button 
+            label="Limpar" 
+            icon="pi pi-times"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="clearFilters()">
+          </p-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <p-table 
+      [value]="filteredOrders" 
+      [loading]="loading"
+      [paginator]="true" 
+      [rows]="10"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      styleClass="p-datatable-striped text-sm w-full">
+      
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Nº Pedido</th>
+          <th>Data Lançamento</th>
+          <th>Data Entrega</th>
+          <th>Parceiro</th>
+          <th>Filial</th>
+          <th>Desconto</th>
+          <th>Redespacho</th>
+          <th>Criado por</th>
+          <th class="text-center" style="width: 150px;">Ações</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-order>
+        <tr>
+          <td class="font-medium">#{{ order.id_sales_order }}</td>
+          <td>{{ formatDisplayDate(order.data_lancamento) }}</td>
+          <td>{{ formatDisplayDate(order.data_entrega) }}</td>
+          <td>{{ order.business_partner_name || '-' }}</td>
+          <td>{{ order.branch_name || '-' }}</td>
+          <td>{{ order.discount }}%</td>
+          <td>
+            <p-tag 
+              [value]="getRedespachoLabel(order.redespacho)" 
+              [severity]="getRedespachoSeverity(order.redespacho)">
+            </p-tag>
+          </td>
+          <td>{{ order.created_by_username || '-' }}</td>
+          <td class="text-center">
+            <div class="flex justify-center gap-1">
+              <p-button 
+                icon="pi pi-eye" 
+                [rounded]="true"
+                [text]="true"
+                severity="info"
+                pTooltip="Visualizar"
+                tooltipPosition="top"
+                (onClick)="viewOrder(order)">
+              </p-button>
+              <p-button 
+                icon="pi pi-pencil" 
+                [rounded]="true"
+                [text]="true"
+                severity="secondary"
+                pTooltip="Editar"
+                tooltipPosition="top"
+                (onClick)="editOrder(order)">
+              </p-button>
+              @if (isAdmin) {
+                <p-button 
+                  icon="pi pi-trash" 
+                  [rounded]="true"
+                  [text]="true"
+                  severity="danger"
+                  pTooltip="Excluir"
+                  tooltipPosition="top"
+                  (onClick)="deleteOrder(order)">
+                </p-button>
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="9" class="text-center">
+            <div class="flex flex-col items-center justify-center py-8 gap-3">
+              <i class="pi pi-shopping-cart text-5xl text-gray-300"></i>
+              <p class="text-gray-500 m-0">Nenhum pedido encontrado</p>
+              <p-button 
+                label="Criar Novo Pedido" 
+                icon="pi pi-plus"
+                [outlined]="true"
+                (onClick)="newOrder()">
+              </p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

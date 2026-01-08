@@ -1,0 +1,212 @@
+<div class="w-full">
+  <!-- Breadcrumb -->
+  <p-breadcrumb [model]="breadcrumbItems" [home]="breadcrumbHome" styleClass="mb-3 border-none bg-transparent"></p-breadcrumb>
+
+  <!-- Page Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+    <p class="text-gray-600">Bem-vindo de volta! Aqui está um resumo do seu sistema.</p>
+  </div>
+
+  <!-- Stats Cards Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Revenue Card -->
+    <p-card styleClass="border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 mb-1">Receita Total</p>
+          <h3 class="text-2xl font-bold text-gray-900">{{ stats.totalRevenue | currency:'BRL' }}</h3>
+          <p class="text-sm text-green-600 mt-2 flex items-center gap-1">
+            <i class="pi pi-arrow-up text-xs"></i>
+            <span>+{{ stats.growthRate }}% este mês</span>
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center" 
+             style="background: linear-gradient(135deg, #4b5563 0%, #374151 100%);">
+          <i class="pi pi-dollar text-white text-xl"></i>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Orders Card -->
+    <p-card styleClass="border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 mb-1">Total de Pedidos</p>
+          <h3 class="text-2xl font-bold text-gray-900">{{ stats.totalOrders }}</h3>
+          <p class="text-sm text-green-600 mt-2 flex items-center gap-1">
+            <i class="pi pi-arrow-up text-xs"></i>
+            <span>+12% este mês</span>
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center" 
+             style="background: linear-gradient(135deg, #4b5563 0%, #374151 100%);">
+          <i class="pi pi-shopping-cart text-white text-xl"></i>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Customers Card -->
+    <p-card styleClass="border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 mb-1">Novos Clientes</p>
+          <h3 class="text-2xl font-bold text-gray-900">{{ stats.newCustomers }}</h3>
+          <p class="text-sm text-green-600 mt-2 flex items-center gap-1">
+            <i class="pi pi-arrow-up text-xs"></i>
+            <span>+8% este mês</span>
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center" 
+             style="background: linear-gradient(135deg, #4b5563 0%, #374151 100%);">
+          <i class="pi pi-users text-white text-xl"></i>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Growth Card -->
+    <p-card styleClass="border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 mb-1">Taxa de Crescimento</p>
+          <h3 class="text-2xl font-bold text-gray-900">{{ stats.growthRate }}%</h3>
+          <p class="text-sm text-green-600 mt-2 flex items-center gap-1">
+            <i class="pi pi-arrow-up text-xs"></i>
+            <span>Comparado ao mês anterior</span>
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center" 
+             style="background: linear-gradient(135deg, #4b5563 0%, #374151 100%);">
+          <i class="pi pi-chart-line text-white text-xl"></i>
+        </div>
+      </div>
+    </p-card>
+  </div>
+
+  <!-- Chart and Recent Activity Row -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    <!-- Sales Chart -->
+    <div class="lg:col-span-2">
+      <p-card styleClass="border border-gray-200 rounded-lg shadow-sm h-full">
+        <ng-template pTemplate="header">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">Vendas Mensais</h3>
+            <p class="text-sm text-gray-600 mt-1">Visão geral das vendas dos últimos 6 meses</p>
+          </div>
+        </ng-template>
+        <div class="chart-container p-4">
+          <p-chart type="line" [data]="salesChartData" [options]="salesChartOptions"></p-chart>
+        </div>
+      </p-card>
+    </div>
+
+    <!-- Quick Actions -->
+    <div>
+      <p-card styleClass="border border-gray-200 rounded-lg shadow-sm h-full">
+        <ng-template pTemplate="header">
+          <div class="px-6 py-4 border-b border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900">Ações Rápidas</h3>
+          </div>
+        </ng-template>
+        <div class="p-4 space-y-3">
+          <button pButton 
+                  label="Novo Pedido" 
+                  icon="pi pi-plus" 
+                  class="w-full justify-start p-3 bg-gray-600 hover:bg-gray-700 border-gray-600"
+                  pRipple></button>
+          <button pButton 
+                  label="Adicionar Cliente" 
+                  icon="pi pi-user-plus" 
+                  class="w-full justify-start p-3 bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+                  styleClass="p-button-outlined"
+                  pRipple></button>
+          <button pButton 
+                  label="Ver Relatórios" 
+                  icon="pi pi-chart-bar" 
+                  class="w-full justify-start p-3 bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+                  styleClass="p-button-outlined"
+                  pRipple></button>
+          <button pButton 
+                  label="Configurações" 
+                  icon="pi pi-cog" 
+                  class="w-full justify-start p-3 bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+                  styleClass="p-button-outlined"
+                  pRipple></button>
+        </div>
+      </p-card>
+    </div>
+  </div>
+
+  <!-- Recent Orders Table -->
+  <p-card styleClass="border border-gray-200 rounded-lg shadow-sm">
+    <ng-template pTemplate="header">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900">Pedidos Recentes</h3>
+          <p class="text-sm text-gray-600 mt-1">Últimos pedidos realizados no sistema</p>
+        </div>
+        <button pButton 
+                label="Ver Todos" 
+                icon="pi pi-arrow-right" 
+                iconPos="right"
+                class="p-button-text text-gray-600 hover:text-gray-800"
+                pRipple></button>
+      </div>
+    </ng-template>
+    
+    <p-table [value]="recentOrders" 
+             [tableStyle]="{ 'min-width': '60rem' }"
+             styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Cliente</th>
+          <th>Produto</th>
+          <th>Data</th>
+          <th>Valor</th>
+          <th>Status</th>
+          <th>Progresso</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-order>
+        <tr class="hover:bg-gray-50 transition-colors">
+          <td>
+            <div class="flex items-center gap-3">
+              <p-avatar 
+                [label]="order.customer.charAt(0)" 
+                styleClass="avatar-gray"
+                shape="circle">
+              </p-avatar>
+              <span class="font-medium text-gray-900">{{ order.customer }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="text-gray-700">{{ order.product }}</span>
+          </td>
+          <td>
+            <span class="text-gray-600">{{ order.date }}</span>
+          </td>
+          <td>
+            <span class="font-semibold text-gray-900">{{ order.amount | currency:'BRL' }}</span>
+          </td>
+          <td>
+            <p-tag 
+              [value]="order.status" 
+              [severity]="getStatusSeverity(order.status)"
+              [rounded]="true">
+            </p-tag>
+          </td>
+          <td>
+            <div class="flex items-center gap-2">
+              <p-progressBar 
+                [value]="order.progress" 
+                [showValue]="false"
+                styleClass="w-24">
+              </p-progressBar>
+              <span class="text-sm text-gray-600">{{ order.progress }}%</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

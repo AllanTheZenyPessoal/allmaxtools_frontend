@@ -1,0 +1,106 @@
+/* Perfil Component - seguindo padrão da landing page */
+.profile-container {
+  padding: 1.5rem;
+  background-color: white;
+  border-radius: 0.5rem;
+  min-height: calc(100vh - 70px - 4rem);
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.profile-header h1,
+.profile-header p {
+  color: white;
+}
+
+.avatar-container {
+  position: relative;
+}
+
+:host ::ng-deep .profile-avatar {
+  width: 100px !important;
+  height: 100px !important;
+  font-size: 3rem !important;
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+.avatar-edit-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: white !important;
+  color: #667eea !important;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  color: white;
+}
+
+:host ::ng-deep .profile-tabs .p-tabview-panels {
+  padding: 1.5rem 0;
+}
+
+:host ::ng-deep .profile-tabs .p-tabview-nav {
+  border-bottom: 2px solid #e5e7eb;
+}
+
+:host ::ng-deep .profile-tabs .p-tabview-nav-link {
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  margin-bottom: -2px;
+}
+
+:host ::ng-deep .profile-tabs .p-tabview-nav-link.p-highlight {
+  border-bottom-color: #667eea !important;
+  color: #667eea !important;
+}
+
+.danger-zone {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.info-card {
+  background-color: #f9fafb;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.info-value {
+  font-size: 1rem;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.no-company {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+}
