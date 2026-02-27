@@ -73,11 +73,14 @@ const environmentsDir = path.join(__dirname, 'src', 'environments');
 
 // Escrever arquivos
 try {
+  // Gerar environment.ts (arquivo base importado pelo Angular)
+  fs.writeFileSync(path.join(environmentsDir, 'environment.ts'), developmentEnvContent);
   fs.writeFileSync(path.join(environmentsDir, 'environment.development.ts'), developmentEnvContent);
   fs.writeFileSync(path.join(environmentsDir, 'environment.production.ts'), productionEnvContent);
   
   console.log('✅ Environment files generated successfully!');
   console.log('📁 Generated:');
+  console.log('   - environment.ts (base)');
   console.log('   - environment.development.ts');
   console.log('   - environment.production.ts'); 
   console.log('');
