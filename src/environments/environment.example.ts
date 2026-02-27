@@ -3,7 +3,7 @@
 
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8000',
+  apiUrl: 'http://localhost:8181',
   authTokenKey: 'auth_token',
   userDataKey: 'user_data',
   enableDebug: true,
