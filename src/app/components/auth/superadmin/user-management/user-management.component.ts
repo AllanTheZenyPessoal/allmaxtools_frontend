@@ -11,7 +11,7 @@ import { TagModule } from 'primeng/tag';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { AuthService } from 'app/services';
 import { UserService } from 'app/services/user.service';
-import { User, UserRole } from 'app/models/user.model';
+import { UserApi, UserRole } from 'app/models/user.model';
 
 @Component({
   selector: 'app-user-management',
@@ -36,7 +36,7 @@ export class UserManagementComponent implements OnInit {
   private messageService = inject(MessageService);
   private router = inject(Router);
 
-  users: User[] = [];
+  users: UserApi[] = [];
   loading = false;
 
   // Breadcrumb
@@ -53,7 +53,7 @@ export class UserManagementComponent implements OnInit {
   loadUsers() {
     this.loading = true;
     this.userService.getUsers().subscribe({
-      next: (users: User[]) => {
+      next: (users: UserApi[]) => {
         this.users = users;
         this.loading = false;
       },

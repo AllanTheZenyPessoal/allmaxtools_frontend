@@ -564,86 +564,33 @@
       </p-card>
     </div>
 
-    <!-- Timeline Section - Below the main card -->
-    @if (orderId && orderHistory.length > 0) {
+    <!-- Order metadata -->
+    @if (orderId && currentOrder) {
       <div class="col-span-full">
         <p-card styleClass="p-3 border-0 shadow-none">
           <ng-template pTemplate="header">
             <div class="flex items-center gap-3 p-4">
-              <i class="pi pi-history text-xl"></i>
-              <h3 class="text-lg font-semibold m-0">Histórico de Alterações</h3>
+              <i class="pi pi-info-circle text-xl"></i>
+              <h3 class="text-lg font-semibold m-0">Informações do Pedido</h3>
             </div>
           </ng-template>
-
-          <div class="flex flex-col lg:flex-row gap-4 timeline-info-grid">
-            <!-- Timeline Horizontal Custom -->
-            <div class="flex-1 min-w-0">
-              <div #timelineContainer class="timeline-scroll-container overflow-x-auto pb-2">
-                <div class="flex items-start">
-                  @for (event of orderHistoryReversed; track event.timestamp; let i = $index; let last = $last) {
-                    <div class="flex items-start">
-                      <!-- Event -->
-                      <div class="flex flex-col items-center" style="min-width: 130px;">
-                        <!-- Marker row with lines -->
-                        <div class="flex items-center w-full">
-                          <!-- Left line -->
-                          <div class="flex-1 h-0.5" [class]="i === 0 ? 'bg-transparent' : 'bg-gray-300'"></div>
-                          <!-- Marker -->
-                          <span 
-                            class="flex w-7 h-7 items-center justify-center text-white rounded-full shadow-sm flex-shrink-0 mx-1"
-                            [style.background-color]="getHistoryColor(event.action)">
-                            <i [class]="getHistoryIcon(event.action)" style="font-size: 0.7rem;"></i>
-                          </span>
-                          <!-- Right line -->
-                          <div class="flex-1 h-0.5" [class]="last ? 'bg-transparent' : 'bg-gray-300'"></div>
-                        </div>
-                        <!-- Content -->
-                        <div class="text-center px-2 pt-2">
-                          <div class="font-semibold text-gray-800 text-xs">{{ event.username }}</div>
-                          <!-- <p-tag 
-                            [value]="event.action === 'created' ? 'Criação' : (event.action === 'updated' ? 'Edição' : 'Visualização')"
-                            [severity]="event.action === 'created' ? 'success' : (event.action === 'updated' ? 'info' : 'secondary')"
-                            styleClass="text-xs mt-1">
-                          </p-tag> -->
-                          <div class="text-xs text-gray-600 my-1">{{ event.description }}</div>
-                          @if (event.field_changed) {
-                            <div class="text-xs text-gray-500 bg-gray-100 px-1 py-0.5 rounded inline-block mb-1">
-                              {{ event.field_changed }}
-                            </div>
-                          }
-                          <div class="text-gray-400 text-xs">{{ formatHistoryDate(event.timestamp) }}</div>
-                        </div>
-                      </div>
-                    </div>
-                  }
-                </div>
-              </div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between gap-2">
+              <span class="text-gray-500">Criado por:</span>
+              <span class="font-medium text-right">{{ currentOrder.created_by_username || '-' }}</span>
             </div>
-
-            <!-- Order metadata -->
-            @if (currentOrder) {
-              <div class="lg:w-64 flex-shrink-0 timeline-info-sidebar lg:border-l lg:pl-4">
-                <h4 class="font-semibold mb-3 text-gray-700">Informações do Pedido</h4>
-                <div class="space-y-2 text-sm">
-                  <div class="flex justify-between gap-2">
-                    <span class="text-gray-500">Criado por:</span>
-                    <span class="font-medium text-right">{{ currentOrder.created_by_username || '-' }}</span>
-                  </div>
-                  <div class="flex justify-between gap-2">
-                    <span class="text-gray-500">Data de criação:</span>
-                    <span class="text-right">{{ currentOrder.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
-                  </div>
-                  @if (currentOrder.updated_by_username) {
-                    <div class="flex justify-between gap-2">
-                      <span class="text-gray-500">Última edição por:</span>
-                      <span class="font-medium text-right">{{ currentOrder.updated_by_username }}</span>
-                    </div>
-                    <div class="flex justify-between gap-2">
-                      <span class="text-gray-500">Data da edição:</span>
-                      <span class="text-right">{{ currentOrder.updated_at | date:'dd/MM/yyyy HH:mm' }}</span>
-                    </div>
-                  }
-                </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-gray-500">Data de criação:</span>
+              <span class="text-right">{{ currentOrder.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            @if (currentOrder.updated_by_username) {
+              <div class="flex justify-between gap-2">
+                <span class="text-gray-500">Última edição por:</span>
+                <span class="font-medium text-right">{{ currentOrder.updated_by_username }}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-gray-500">Data da edição:</span>
+                <span class="text-right">{{ currentOrder.updated_at | date:'dd/MM/yyyy HH:mm' }}</span>
               </div>
             }
           </div>

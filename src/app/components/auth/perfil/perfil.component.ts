@@ -14,6 +14,7 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { MessageService, ConfirmationService, MenuItem } from 'primeng/api';
 import { AuthService } from 'app/services';
 import { UserService } from 'app/services/user.service';
+import { CompanyService } from 'app/services/company.service';
 
 @Component({
   selector: 'app-perfil',
@@ -39,6 +40,7 @@ export class PerfilComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private userService = inject(UserService);
+  private companyService = inject(CompanyService);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
   private router = inject(Router);
@@ -48,7 +50,7 @@ export class PerfilComponent implements OnInit {
   companyInfo: any = null;
   loading = false;
   isEditingOtherUser = false;
-  editingUserId: string | null = null;
+  editingUserId: number | null = null;
 
   // Breadcrumb
   breadcrumbItems: MenuItem[] = [];
@@ -70,12 +72,12 @@ export class PerfilComponent implements OnInit {
     if (userId) {
       // Editando outro usuário
       this.isEditingOtherUser = true;
-      this.editingUserId = userId;
+      this.editingUserId = +userId;
       this.breadcrumbItems = [
         { label: 'Usuários', icon: 'pi pi-users', routerLink: '/user-management' },
         { label: 'Editar Usuário' }
       ];
-      this.loadOtherUserProfile(userId);
+      this.loadOtherUserProfile(+userId);
     } else {
       // Editando próprio perfil
       this.breadcrumbItems = [
@@ -87,7 +89,7 @@ export class PerfilComponent implements OnInit {
     }
   }
 
-  loadOtherUserProfile(userId: string) {
+  loadOtherUserProfile(userId: number) {
     this.loading = true;
     this.userService.getUserById(userId).subscribe({
       next: (user: any) => {
@@ -131,14 +133,17 @@ export class PerfilComponent implements OnInit {
 
   loadCompanyInfoForUser(companyId: number | null) {
     if (companyId) {
-      // TODO: Implementar chamada ao serviço de empresa
-      this.companyInfo = {
-        name: 'Empresa Demo',
-        cnpj: '00.000.000/0001-00',
-        email: 'contato@empresa.com',
-        phone: '(11) 9999-9999',
-        address: 'Rua Exemplo, 123 - São Paulo, SP'
-      };
+      this.companyService.getById(companyId).subscribe({
+        next: (company) => {
+          this.companyInfo = {
+            name: company.nome_fantasia || company.razao_social,
+            cnpj: company.cnpj,
+            email: company.email,
+            phone: company.phone
+          };
+        },
+        error: () => { this.companyInfo = null; }
+      });
     } else {
       this.companyInfo = null;
     }
@@ -147,14 +152,17 @@ export class PerfilComponent implements OnInit {
   loadCompanyInfo() {
     const companyId = this.authService.getUserCompanyId();
     if (companyId) {
-      // TODO: Implementar chamada ao serviço de empresa
-      this.companyInfo = {
-        name: 'Empresa Demo',
-        cnpj: '00.000.000/0001-00',
-        email: 'contato@empresa.com',
-        phone: '(11) 9999-9999',
-        address: 'Rua Exemplo, 123 - São Paulo, SP'
-      };
+      this.companyService.getById(companyId).subscribe({
+        next: (company) => {
+          this.companyInfo = {
+            name: company.nome_fantasia || company.razao_social,
+            cnpj: company.cnpj,
+            email: company.email,
+            phone: company.phone
+          };
+        },
+        error: () => { this.companyInfo = null; }
+      });
     }
   }
 
@@ -184,10 +192,9 @@ export class PerfilComponent implements OnInit {
         updateData.currentPassword = this.profileForm.value.currentPassword;
       }
 
-      // Usa o ID do usuário alvo se estiver editando outro, senão usa o currentUser
-      const userId = this.isEditingOtherUser ? this.editingUserId : this.currentUser.id;
+      const userId = this.isEditingOtherUser ? this.editingUserId! : this.currentUser.id;
       
-      this.userService.updateUser(userId!, updateData).subscribe({
+      this.userService.updateUser(userId, updateData).subscribe({
         next: () => {
           this.messageService.add({
             severity: 'success',
@@ -247,7 +254,7 @@ export class PerfilComponent implements OnInit {
   }
 
   deleteAccount() {
-    this.userService.deleteUser(this.currentUser.id).subscribe({
+    this.userService.deleteUser(this.currentUser.id as number).subscribe({
       next: () => {
         this.messageService.add({
           severity: 'success',

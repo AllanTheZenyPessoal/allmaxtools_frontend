@@ -3,12 +3,10 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { UserRole } from '../models/user.model';
+import { UserRole, RegisterResponse } from '../models/user.model';
 
 export interface LoginRequest {
-  // accept either 'login' (legacy) or 'email' depending on the component
-  login?: string;
-  email?: string;
+  email: string;
   password: string;
 }
 
@@ -20,10 +18,15 @@ export interface RegisterRequest {
 }
 
 export interface AuthResponse {
-  user?: any;
-  token?: string;
-  access_token?: string;
-  token_type?: string;
+  access_token: string;
+  token_type: string;
+  user?: {
+    id_user: number;
+    username: string;
+    email: string;
+    role: string;
+    company_id: number | null;
+  };
 }
 
 @Injectable({
@@ -58,9 +61,9 @@ export class AuthService {
       id: 1,
       email: 'dev@localhost',
       username: 'developer',
-      role: 'PARTNER', // Role PARTNER para testar rotas de parceiro
-      companyId: '1',
-      isActive: true
+      role: 'user',
+      companyId: 1,
+      active: true
     };
     
     const mockToken = environment.permanentBearerToken || 'mock-dev-token';
@@ -69,33 +72,22 @@ export class AuthService {
     this.setUser(mockUser);
     this.currentUserSubject.next(mockUser);
     this.isAuthenticatedSubject.next(true);
-    
-    console.log('🔓 Modo desenvolvimento: Autenticação desabilitada');
-    console.log('👤 Usuário mock ativo (PARTNER):', mockUser);
-    console.log('💡 Para testar como SUPER_ADMIN, altere o role no auth.service.ts');
   }
 
-  login(credentials: LoginRequest): Observable<any> {
-    // O backend espera JSON com email e password
-    const loginData = {
-      email: credentials.email || credentials.login || '',
-      password: credentials.password
-    };
-
+  login(credentials: LoginRequest): Observable<AuthResponse> {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json'
     });
 
-    return this.http.post<AuthResponse>(`${this.apiUrl}/user/login/`, loginData, { headers })
+    return this.http.post<AuthResponse>(`${this.apiUrl}/auth/login/`, credentials, { headers })
       .pipe(
         tap(response => {
-          const token = (response as any).access_token || (response as any).token || '';
+          const token = response.access_token || '';
           if (token) {
             this.setToken(token);
-            
-            // Usar informações do usuário retornadas pelo backend se disponíveis
-            if ((response as any).user) {
-              const backendUser = (response as any).user;
+
+            if (response.user) {
+              const backendUser = response.user;
               const user = {
                 id: backendUser.id_user,
                 email: backendUser.email,
@@ -106,7 +98,7 @@ export class AuthService {
               this.setUser(user);
               this.currentUserSubject.next(user);
             } else {
-              // Fallback: decodificar o token para obter informações do usuário
+              // Fallback: decode token for user info
               const userInfo = this.decodeToken(token);
               if (userInfo) {
                 const user = {
@@ -126,19 +118,10 @@ export class AuthService {
       );
   }
 
-  register(userData: RegisterRequest): Observable<any> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/auth/register/`, userData)
-      .pipe(
-        tap(response => {
-          const token = (response as any).access_token || (response as any).token || '';
-          if (token) this.setToken(token);
-          if ((response as any).user) {
-            this.setUser((response as any).user);
-            this.currentUserSubject.next((response as any).user);
-          }
-          this.isAuthenticatedSubject.next(!!token);
-        })
-      );
+  register(userData: RegisterRequest): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>(`${this.apiUrl}/auth/register/`, userData);
+    // Note: Backend returns { message, user_id } — no token.
+    // User must login separately after registration.
   }
 
   registerCompany(userData: any): Observable<any> {
@@ -157,7 +140,7 @@ export class AuthService {
     localStorage.removeItem(this.userKey);
     this.isAuthenticatedSubject.next(false);
     this.currentUserSubject.next(null);
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
 
   getToken(): string | null {
@@ -268,17 +251,17 @@ export class AuthService {
   /**
    * Retorna o ID da empresa do usuário atual
    */
-  getUserCompanyId(): string | null | undefined {
+  getUserCompanyId(): number | null {
     const user = this.getCurrentUser();
-    return user?.companyId;
+    return user?.companyId ?? null;
   }
 
   /**
    * Retorna o ID do usuário atual
    */
-  getUserId(): string | number | null {
+  getUserId(): number | null {
     const user = this.getCurrentUser();
-    return user?.id;
+    return user?.id ?? null;
   }
 
   /**

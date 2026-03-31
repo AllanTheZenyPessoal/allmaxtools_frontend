@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { MessageModule } from 'primeng/message';
+import { DialogModule } from 'primeng/dialog';
+import { RippleModule } from 'primeng/ripple';
 import { AuthService, LoginRequest } from 'app/services';
 
 @Component({
@@ -17,14 +19,15 @@ import { AuthService, LoginRequest } from 'app/services';
     ButtonModule,
     InputTextModule,
     PasswordModule,
-    MessageModule
+    MessageModule,
+    DialogModule,
+    RippleModule
   ],
   template: `
-    <div class="login-page">
+    <div class="welcome-page">
       <!-- Animated background -->
       <div class="bg-animation">
         <div class="bg-gradient"></div>
-        <!-- Grid pattern -->
         <svg class="bg-grid" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
           <defs>
             <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
@@ -33,7 +36,6 @@ import { AuthService, LoginRequest } from 'app/services';
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
-        <!-- Diagonal animated lines -->
         <svg class="bg-lines" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">
           <line class="line line-1" x1="0%" y1="30%" x2="100%" y2="70%" stroke="var(--p-surface-300)" stroke-width="0.5" opacity="0.1"/>
           <line class="line line-2" x1="10%" y1="0%" x2="90%" y2="100%" stroke="var(--p-surface-300)" stroke-width="0.5" opacity="0.08"/>
@@ -42,98 +44,162 @@ import { AuthService, LoginRequest } from 'app/services';
         </svg>
       </div>
 
-      <!-- Login card -->
-      <div class="login-wrapper">
-        <div class="login-card">
-          <!-- Header -->
-          <div class="card-header">
+      <!-- Top Navbar -->
+      <nav class="welcome-navbar">
+        <div class="navbar-content">
+          <div class="navbar-brand">
             <div class="logo-icon">
               <i class="pi pi-box"></i>
             </div>
-            <h1>AllMaxTools</h1>
-            <p class="subtitle">Acesse sua conta</p>
+            <span class="brand-name">AllMaxTools</span>
           </div>
+          <p-button
+            label="Entrar"
+            icon="pi pi-sign-in"
+            [outlined]="true"
+            (onClick)="openLoginDialog()"
+            data-testid="navbar-login-btn">
+          </p-button>
+        </div>
+      </nav>
 
-          <!-- Form -->
-          <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
-            <div class="input-group">
-              <label for="email">
-                <i class="pi pi-envelope"></i>
-                Email
-              </label>
-              <input
-                id="email"
-                type="email"
-                pInputText
-                [(ngModel)]="credentials.email"
-                name="email"
-                required
-                placeholder="seu&#64;email.com"
-                class="w-full"
-              />
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <h1 class="hero-title">Gerencie suas vendas com eficiência</h1>
+          <p class="hero-subtitle">
+            Plataforma completa para gestão de pedidos, clientes e parceiros de negócio.
+            Tudo em um só lugar, simples e rápido.
+          </p>
+          <p-button
+            label="Começar agora"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            size="large"
+            (onClick)="openLoginDialog()"
+            styleClass="hero-cta"
+            data-testid="hero-cta-btn">
+          </p-button>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="pi pi-chart-bar"></i>
             </div>
-
-            <div class="input-group">
-              <label for="password">
-                <i class="pi pi-lock"></i>
-                Senha
-              </label>
-              <p-password
-                id="password"
-                [(ngModel)]="credentials.password"
-                name="password"
-                required
-                placeholder="••••••••"
-                [feedback]="false"
-                [toggleMask]="true"
-                styleClass="w-full"
-              ></p-password>
+            <h3>Dashboard Completo</h3>
+            <p>Visualize todas as métricas importantes em tempo real com gráficos e relatórios detalhados.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="pi pi-shield"></i>
             </div>
-
-            <p-message
-              *ngIf="errorMessage"
-              severity="error"
-              [text]="errorMessage"
-              class="w-full mb-3"
-            ></p-message>
-
-            <p-button
-              type="submit"
-              label="Entrar"
-              icon="pi pi-sign-in"
-              [loading]="isLoading"
-              [disabled]="!loginForm.valid"
-              styleClass="w-full"
-            ></p-button>
-          </form>
-
-          <!-- Footer -->
-          <div class="card-footer">
-            <span class="footer-line"></span>
-            <small>Sistema de gestão empresarial</small>
-            <span class="footer-line"></span>
+            <h3>Segurança Garantida</h3>
+            <p>Seus dados protegidos com autenticação robusta e controle de acesso por perfis.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="pi pi-users"></i>
+            </div>
+            <h3>Gestão Integrada</h3>
+            <p>Controle clientes, pedidos de venda e parceiros de negócio em uma única plataforma.</p>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="welcome-footer">
+        <span class="footer-line"></span>
+        <small>&copy; {{ currentYear }} AllMaxTools — Sistema de gestão empresarial</small>
+        <span class="footer-line"></span>
+      </footer>
+
+      <!-- Login Dialog -->
+      <p-dialog
+        header="Acesse sua conta"
+        [(visible)]="showLoginDialog"
+        [modal]="true"
+        [closable]="true"
+        [draggable]="false"
+        [resizable]="false"
+        [style]="{ width: '420px' }"
+        [breakpoints]="{ '480px': '95vw' }"
+        styleClass="login-dialog">
+
+        <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
+          <div class="input-group">
+            <label for="email">
+              <i class="pi pi-envelope"></i>
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              pInputText
+              [(ngModel)]="credentials.email"
+              name="email"
+              required
+              placeholder="seu&#64;email.com"
+              class="w-full"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">
+              <i class="pi pi-lock"></i>
+              Senha
+            </label>
+            <p-password
+              id="password"
+              [(ngModel)]="credentials.password"
+              name="password"
+              required
+              placeholder="••••••••"
+              [feedback]="false"
+              [toggleMask]="true"
+              styleClass="w-full">
+            </p-password>
+          </div>
+
+          <p-message
+            *ngIf="errorMessage"
+            severity="error"
+            [text]="errorMessage"
+            class="w-full">
+          </p-message>
+
+          <p-button
+            type="submit"
+            label="Entrar"
+            icon="pi pi-sign-in"
+            [loading]="isLoading"
+            [disabled]="!loginForm.valid"
+            styleClass="w-full">
+          </p-button>
+        </form>
+      </p-dialog>
     </div>
   `,
   styles: [`
     /* ===== Page ===== */
-    .login-page {
+    .welcome-page {
       position: relative;
       display: flex;
-      justify-content: center;
-      align-items: center;
+      flex-direction: column;
       min-height: 100vh;
-      overflow: hidden;
+      overflow-x: hidden;
       background: var(--p-surface-50);
     }
 
     /* ===== Animated Background ===== */
     .bg-animation {
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: 0;
+      pointer-events: none;
     }
 
     .bg-gradient {
@@ -147,31 +213,15 @@ import { AuthService, LoginRequest } from 'app/services';
     }
 
     @keyframes gradientPulse {
-      0% {
-        opacity: 0.6;
-      }
-      50% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0.7;
-      }
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.7; }
     }
 
-    .bg-grid {
-      position: absolute;
-      inset: 0;
-    }
+    .bg-grid { position: absolute; inset: 0; }
+    .bg-lines { position: absolute; inset: 0; }
 
-    .bg-lines {
-      position: absolute;
-      inset: 0;
-    }
-
-    .line {
-      animation: linePulse 10s ease-in-out infinite;
-    }
-
+    .line { animation: linePulse 10s ease-in-out infinite; }
     .line-1 { animation-delay: 0s; }
     .line-2 { animation-delay: 2.5s; }
     .line-3 { animation-delay: 5s; }
@@ -182,76 +232,184 @@ import { AuthService, LoginRequest } from 'app/services';
       50% { opacity: 0.12; }
     }
 
-    /* ===== Login Card ===== */
-    .login-wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 420px;
-      padding: 1rem;
+    /* ===== Navbar ===== */
+    .welcome-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--p-surface-0) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--p-surface-200);
     }
 
-    .login-card {
-      background: var(--p-surface-0);
-      border: 1px solid var(--p-surface-200);
-      border-radius: var(--p-content-border-radius);
-      padding: 2.5rem 2rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
-      animation: cardAppear 0.5s ease-out;
+    .navbar-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
     }
 
-    @keyframes cardAppear {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ===== Card Header ===== */
-    .card-header {
-      text-align: center;
-      margin-bottom: 2rem;
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .logo-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 48px;
+      width: 36px;
+      height: 36px;
       border-radius: var(--p-content-border-radius);
       background: var(--p-primary-color);
-      margin-bottom: 0.75rem;
     }
 
     .logo-icon i {
-      font-size: 1.25rem;
+      font-size: 1rem;
       color: var(--p-primary-inverse-color);
     }
 
-    .card-header h1 {
-      font-size: 1.375rem;
+    .brand-name {
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--p-text-color);
-      margin: 0 0 0.25rem 0;
       letter-spacing: -0.01em;
     }
 
-    .subtitle {
+    /* ===== Hero ===== */
+    .hero-section {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-height: 50vh;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      animation: heroAppear 0.6s ease-out;
+    }
+
+    @keyframes heroAppear {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: var(--p-text-color);
+      margin: 0 0 1rem 0;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--p-text-muted-color);
+      margin: 0 0 2rem 0;
+      line-height: 1.6;
+    }
+
+    /* ===== Features ===== */
+    .features-section {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .features-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--p-surface-0);
+      border: 1px solid var(--p-surface-200);
+      border-radius: var(--p-content-border-radius);
+      padding: 2rem;
+      text-align: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--p-surface-100);
+      margin-bottom: 1rem;
+    }
+
+    .feature-icon i {
+      font-size: 1.5rem;
+      color: var(--p-primary-color);
+    }
+
+    .feature-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--p-text-color);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .feature-card p {
       font-size: 0.875rem;
       color: var(--p-text-muted-color);
       margin: 0;
+      line-height: 1.5;
     }
 
-    /* ===== Form ===== */
+    /* ===== Footer ===== */
+    .welcome-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .footer-line {
+      flex: 1;
+      height: 1px;
+      background: var(--p-surface-200);
+    }
+
+    .welcome-footer small {
+      color: var(--p-text-muted-color);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    /* ===== Login Dialog ===== */
     .login-form {
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
+      padding-top: 0.5rem;
     }
 
     .input-group {
@@ -274,57 +432,72 @@ import { AuthService, LoginRequest } from 'app/services';
       color: var(--p-text-muted-color);
     }
 
-    /* ===== Card Footer ===== */
-    .card-footer {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .footer-line {
-      flex: 1;
-      height: 1px;
-      background: var(--p-surface-200);
-    }
-
-    .card-footer small {
-      color: var(--p-text-muted-color);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-    }
-
     /* ===== Responsive ===== */
-    @media (max-width: 480px) {
-      .login-card {
-        padding: 2rem 1.5rem;
+    @media (max-width: 768px) {
+      .features-grid {
+        grid-template-columns: 1fr;
       }
 
-      .card-header h1 {
-        font-size: 1.25rem;
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.75rem;
+      }
+
+      .navbar-content {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand-name {
+        font-size: 1.1rem;
       }
     }
   `]
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
   credentials: LoginRequest = {
-    email: 'superadmin@gmail.com',  // Pré-preenchido para facilitar testes
-    password: '123123123'            // Pré-preenchido para facilitar testes
+    email: '',
+    password: ''
   };
-  
+
   isLoading = false;
   errorMessage = '';
+  showLoginDialog = false;
+  currentYear = new Date().getFullYear();
 
-  constructor(
-    private authService: AuthService,
-    private router: Router
-  ) {
-    // Se já estiver logado, redirecionar
+  private returnUrl = '/home';
+
+  ngOnInit() {
+    // If already logged in, redirect to home
     if (this.authService.isLoggedIn() && this.authService.isTokenValid()) {
       this.router.navigate(['/home']);
+      return;
     }
+
+    // Read returnUrl from query params
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/home';
+
+    // Auto-open login dialog if ?login=true
+    if (this.route.snapshot.queryParams['login'] === 'true') {
+      this.showLoginDialog = true;
+    }
+  }
+
+  openLoginDialog() {
+    this.errorMessage = '';
+    this.showLoginDialog = true;
   }
 
   onLogin() {
@@ -337,13 +510,11 @@ export class LoginComponent {
     this.errorMessage = '';
 
     this.authService.login(this.credentials).subscribe({
-      next: (response: any) => {
-        console.log('Login successful:', response);
-        this.router.navigate(['/home']);
+      next: () => {
+        this.showLoginDialog = false;
+        this.router.navigate([this.returnUrl]);
       },
       error: (error: unknown) => {
-        console.error('Login error:', error);
-        // Try to read structured error safely
         const err = (error as any)?.error ?? (error as any);
         this.errorMessage = err?.detail || 'Email ou senha inválidos';
         this.isLoading = false;
@@ -352,9 +523,5 @@ export class LoginComponent {
         this.isLoading = false;
       }
     });
-  }
-
-  goToRegister() {
-    this.router.navigate(['/register']);
   }
 }

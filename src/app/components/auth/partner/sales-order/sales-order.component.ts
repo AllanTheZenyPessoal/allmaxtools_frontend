@@ -29,7 +29,7 @@ import {
   Utilization,
   Product,
   SalesOrder,
-  SalesOrderHistory
+  SalesOrderResponse
 } from 'app/models/sales-order.model';
 
 // Interface for editable order item
@@ -92,14 +92,6 @@ export class SalesOrderComponent implements OnInit, AfterViewChecked {
   mode: 'create' | 'view' | 'edit' = 'create';
   orderId: number | null = null;
   currentOrder: SalesOrder | null = null;
-
-  // Order history/timeline
-  orderHistory: SalesOrderHistory[] = [];
-
-  // Reversed order history (most recent first)
-  get orderHistoryReversed(): SalesOrderHistory[] {
-    return [...this.orderHistory].reverse();
-  }
 
   // Dropdown options (for autocomplete filtering)
   businessPartners: BusinessPartner[] = [];
@@ -223,29 +215,13 @@ export class SalesOrderComponent implements OnInit, AfterViewChecked {
       next: (order) => {
         this.currentOrder = order;
         this.populateForm(order);
-        this.loadOrderHistory(id);
         this.loading = false;
       },
       error: (error) => {
-        // Mock data for demonstration
         this.currentOrder = this.getMockOrder(id);
         this.populateForm(this.currentOrder);
-        this.orderHistory = this.getMockHistory(id);
         this.shouldScrollTimeline = true;
         this.loading = false;
-      }
-    });
-  }
-
-  loadOrderHistory(id: number) {
-    this.salesOrderService.getSalesOrderHistory(id).subscribe({
-      next: (history) => {
-        this.orderHistory = history;
-        this.shouldScrollTimeline = true;
-      },
-      error: () => {
-        this.orderHistory = this.getMockHistory(id);
-        this.shouldScrollTimeline = true;
       }
     });
   }
@@ -300,41 +276,6 @@ export class SalesOrderComponent implements OnInit, AfterViewChecked {
         }
       ]
     };
-  }
-
-  getMockHistory(id: number): SalesOrderHistory[] {
-    return [
-      {
-        id: 1,
-        action: 'created',
-        user_id: 1,
-        username: 'admin',
-        timestamp: '2025-12-01T10:30:00',
-        description: 'Pedido criado'
-      },
-      {
-        id: 2,
-        action: 'updated',
-        field_changed: 'data_entrega',
-        old_value: '2025-12-05',
-        new_value: '2025-12-08',
-        user_id: 2,
-        username: 'joao.silva',
-        timestamp: '2025-12-03T09:15:00',
-        description: 'Data de entrega alterada'
-      },
-      {
-        id: 3,
-        action: 'updated',
-        field_changed: 'observation',
-        old_value: '',
-        new_value: 'Pedido urgente - entregar pela manhã',
-        user_id: 3,
-        username: 'maria.santos',
-        timestamp: '2025-12-05T14:20:00',
-        description: 'Observação adicionada'
-      }
-    ];
   }
 
   populateForm(order: SalesOrder) {
@@ -447,28 +388,30 @@ export class SalesOrderComponent implements OnInit, AfterViewChecked {
   }
 
   loadDropdownData() {
-    // Load all dropdown data in parallel for initial population
-    this.salesOrderService.getBusinessPartners().subscribe(data => {
+    const companyId = this.currentUser?.companyId;
+    if (!companyId) return;
+
+    this.salesOrderService.getBusinessPartners(companyId).subscribe(data => {
       this.businessPartners = data;
       this.filteredBusinessPartners = data;
     });
-    this.salesOrderService.getPaymentMethods().subscribe(data => {
+    this.salesOrderService.getPaymentMethods(companyId).subscribe(data => {
       this.paymentMethods = data;
       this.filteredPaymentMethods = data;
     });
-    this.salesOrderService.getPaymentTerms().subscribe(data => {
+    this.salesOrderService.getPaymentTerms(companyId).subscribe(data => {
       this.paymentTerms = data;
       this.filteredPaymentTerms = data;
     });
-    this.salesOrderService.getBranches().subscribe(data => {
+    this.salesOrderService.getBranches(companyId).subscribe(data => {
       this.branches = data;
       this.filteredBranches = data;
     });
-    this.salesOrderService.getFreights().subscribe(data => {
+    this.salesOrderService.getFreights(companyId).subscribe(data => {
       this.freights = data;
       this.filteredFreights = data;
     });
-    this.salesOrderService.getUtilizations().subscribe(data => {
+    this.salesOrderService.getUtilizations(companyId).subscribe(data => {
       this.utilizations = data;
       this.filteredUtilizations = data;
     });
@@ -478,44 +421,46 @@ export class SalesOrderComponent implements OnInit, AfterViewChecked {
 
   filterBusinessPartners(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
-    this.salesOrderService.searchBusinessPartners(query).subscribe(data => {
-      this.filteredBusinessPartners = data;
-    });
+    this.filteredBusinessPartners = this.businessPartners.filter(p =>
+      p.nome_fantasia.toLowerCase().includes(query) ||
+      p.razao_social.toLowerCase().includes(query) ||
+      p.cnpj.includes(query)
+    );
   }
 
   filterPaymentMethods(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
-    this.salesOrderService.searchPaymentMethods(query).subscribe(data => {
-      this.filteredPaymentMethods = data;
-    });
+    this.filteredPaymentMethods = this.paymentMethods.filter(m =>
+      m.name.toLowerCase().includes(query) || m.code.toLowerCase().includes(query)
+    );
   }
 
   filterPaymentTerms(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
-    this.salesOrderService.searchPaymentTerms(query).subscribe(data => {
-      this.filteredPaymentTerms = data;
-    });
+    this.filteredPaymentTerms = this.paymentTerms.filter(t =>
+      t.name.toLowerCase().includes(query) || t.code.toLowerCase().includes(query)
+    );
   }
 
   filterBranches(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
-    this.salesOrderService.searchBranches(query).subscribe(data => {
-      this.filteredBranches = data;
-    });
+    this.filteredBranches = this.branches.filter(b =>
+      b.name.toLowerCase().includes(query) || b.code.toLowerCase().includes(query)
+    );
   }
 
   filterFreights(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
-    this.salesOrderService.searchFreights(query).subscribe(data => {
-      this.filteredFreights = data;
-    });
+    this.filteredFreights = this.freights.filter(f =>
+      f.name.toLowerCase().includes(query) || f.code.toLowerCase().includes(query)
+    );
   }
 
   filterUtilizations(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
-    this.salesOrderService.searchUtilizations(query).subscribe(data => {
-      this.filteredUtilizations = data;
-    });
+    this.filteredUtilizations = this.utilizations.filter(u =>
+      u.name.toLowerCase().includes(query) || u.code.toLowerCase().includes(query)
+    );
   }
 
   filterProducts(event: AutoCompleteCompleteEvent): void {
@@ -565,34 +510,20 @@ export class SalesOrderComponent implements OnInit, AfterViewChecked {
       return null;
     };
 
-    // Format dates and prepare items
     const orderData = {
       ...formValue,
-      // Extract IDs from autocomplete objects
       id_business_partner: extractId(formValue.id_business_partner, 'id_business_partner'),
       id_company_branch: extractId(formValue.id_company_branch, 'id_branch'),
       id_company_payment_method: extractId(formValue.id_company_payment_method, 'id_payment_method'),
       id_company_payment_term: extractId(formValue.id_company_payment_term, 'id_payment_terms'),
       id_company_freight: extractId(formValue.id_company_freight, 'id_freight'),
       id_company_utilization: extractId(formValue.id_company_utilization, 'id_utilization'),
-      // data_lancamento is auto-generated by backend, don't send it
       data_entrega: this.formatDate(formValue.data_entrega),
-      items: this.orderItems
-        .filter(item => item.code && item.quantity > 0)
-        .map(item => ({
-          code: item.code,
-          name: item.name,
-          quantity: item.quantity,
-          price: item.price,
-          discount: item.discount,
-          weight: item.weight || 0,
-          size: item.size || 0,
-          data_entrega: this.formatDate(formValue.data_entrega)
-        }))
     };
 
-    // Remove data_lancamento from payload - it's auto-generated
+    // Remove fields not accepted by backend
     delete orderData.data_lancamento;
+    delete orderData.items;
 
     if (this.mode === 'edit' && this.orderId) {
       // Update existing order

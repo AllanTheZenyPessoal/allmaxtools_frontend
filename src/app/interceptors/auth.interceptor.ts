@@ -14,10 +14,8 @@ import { of } from 'rxjs';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   
-  // 🚫 Modo offline: Desabilita TODAS as chamadas HTTP
+  // Modo offline: Desabilita TODAS as chamadas HTTP
   if (environment.disableHttpCalls) {
-    console.log('🚫 HTTP desabilitado (modo offline):', req.method, req.url);
-    
     // Retorna uma resposta mockada genérica
     return of(new HttpResponse({
       status: 200,
@@ -35,7 +33,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   // Se não houver token no localStorage, usar token permanente do environment (se configurado)
   if (!token && environment.permanentBearerToken) {
     token = environment.permanentBearerToken;
-    console.log('🔑 Usando token permanente do environment para desenvolvimento');
   }
 
   if (token) {

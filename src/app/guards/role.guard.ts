@@ -14,7 +14,7 @@ export const roleGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
   const currentUser = authService.getCurrentUser();
   
   if (!currentUser) {
-    router.navigate(['/landing']);
+    router.navigate(['/']);
     return false;
   }
 

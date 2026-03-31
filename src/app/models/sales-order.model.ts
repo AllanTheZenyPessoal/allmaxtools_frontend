@@ -33,6 +33,8 @@ export interface SalesOrder {
   history?: SalesOrderHistory[];
 }
 
+// SalesOrderHistory: Not yet implemented in backend
+// Kept as placeholder for future use
 export interface SalesOrderHistory {
   id: number;
   action: 'created' | 'updated' | 'viewed';
@@ -135,7 +137,17 @@ export interface SalesOrderCreateRequest {
   id_company_utilization?: number;
   id_company_branch: number;
   id_company_freight?: number;
-  items?: SalesOrderProductCreate[];
+  // Note: items/products not yet supported by backend
+}
+
+export interface SalesOrderResponse {
+  status: string;
+  message: string;
+  id_sales_order: number;
+}
+
+export interface SalesOrderDeleteResponse {
+  message: string;
 }
 
 export interface SalesOrderFilter {

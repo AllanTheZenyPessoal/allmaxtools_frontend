@@ -20,13 +20,17 @@ export const authGuard: CanActivateFn = (route, state) => {
     return true;
   }
 
-  // Modo normal: verifica autenticação
-  if (authService.isLoggedIn()) {
+  // Modo normal: verifica autenticação e validade do token
+  if (authService.isLoggedIn() && authService.isTokenValid()) {
     return true;
   }
 
-  // Redirect to login page if not authenticated
-  console.log('❌ Auth Guard: Usuário não autenticado, redirecionando para /login');
-  router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
+  // Token expirado — limpar sessão
+  if (authService.isLoggedIn() && !authService.isTokenValid()) {
+    authService.logout();
+  }
+
+  // Redirect to welcome page if not authenticated
+  router.navigate(['/'], { queryParams: { returnUrl: state.url, login: 'true' } });
   return false;
 };

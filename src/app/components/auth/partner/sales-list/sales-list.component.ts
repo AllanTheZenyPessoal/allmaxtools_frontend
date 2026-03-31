@@ -14,6 +14,7 @@ import { CalendarModule } from 'primeng/calendar';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MessageService, MenuItem, ConfirmationService } from 'primeng/api';
 import { AuthService } from 'app/services';
+import { UserService } from 'app/services/user.service';
 import { SalesOrderService } from 'app/services/sales-order.service';
 import { SalesOrder, SalesOrderFilter, BusinessPartner } from 'app/models/sales-order.model';
 
@@ -42,6 +43,7 @@ export class SalesListComponent implements OnInit {
   private router = inject(Router);
   private authService = inject(AuthService);
   private salesOrderService = inject(SalesOrderService);
+  private userService = inject(UserService);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
 
@@ -77,8 +79,13 @@ export class SalesListComponent implements OnInit {
   }
 
   loadFilterOptions() {
-    this.salesOrderService.getBusinessPartners().subscribe(data => this.businessPartners = data);
-    this.salesOrderService.getUsers().subscribe(data => this.users = data);
+    const companyId = this.currentUser?.companyId;
+    if (companyId) {
+      this.salesOrderService.getBusinessPartners(companyId).subscribe(data => this.businessPartners = data);
+    }
+    this.userService.getUsers().subscribe(data => {
+      this.users = data.map(u => ({ id: u.id_user, username: u.username }));
+    });
   }
 
   loadSalesOrders() {

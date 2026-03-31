@@ -6,5 +6,5 @@
   "skipApiAuth": false,
   "mockLogin": false,
   "disableHttpCalls": false,
-  "permanentBearerToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdXBlcmFkbWluQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoic3VwZXJhZG1pbiIsImlkX3VzZXIiOjEsInJvbGUiOiJzdXBlcmFkbWluIiwiY29tcGFueV9pZCI6bnVsbCwiZXhwIjoxNzY0MzQxNzQzfQ.GOn2GQlMQQgCsdinRWzY-4-NwzJesd6wSRulGLAlNj4"
+  "permanentBearerToken": ""
 }

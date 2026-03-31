@@ -1,23 +1,33 @@
 import { Page, expect } from '@playwright/test';
 
 /**
- * Page Object Model for Login Page
+ * Page Object Model for Welcome Page + Login Dialog
  */
 export class LoginPage {
   constructor(private page: Page) {}
 
   // Selectors
+  private navbarLoginBtn = '[data-testid="navbar-login-btn"]';
+  private heroCTABtn = '[data-testid="hero-cta-btn"]';
   private emailInput = '#email';
   private passwordInput = 'p-password input';
   private submitButton = 'p-button[type="submit"]';
   private errorMessage = 'p-message';
+  private loginDialog = 'p-dialog';
 
   async goto() {
-    await this.page.goto('/login');
+    await this.page.goto('/');
     await this.page.waitForLoadState('networkidle');
   }
 
+  async openLoginDialog() {
+    await this.page.locator(this.navbarLoginBtn).click();
+    await this.page.locator(this.loginDialog).waitFor({ state: 'visible' });
+  }
+
   async login(email: string, password: string) {
+    await this.openLoginDialog();
+    
     // Clear and fill email
     await this.page.locator(this.emailInput).clear();
     await this.page.locator(this.emailInput).fill(email);
@@ -33,8 +43,13 @@ export class LoginPage {
     await this.page.waitForTimeout(2000);
   }
 
+  async loginWithPreFilled() {
+    await this.openLoginDialog();
+    await this.page.locator(this.submitButton).click();
+    await this.page.waitForTimeout(2000);
+  }
+
   async expectLoginSuccess() {
-    // Should redirect to /home after successful login
     await expect(this.page).toHaveURL(/\/home/);
   }
 
@@ -98,8 +113,8 @@ export class NavPage {
     // Click logout
     await this.page.locator(this.logoutButton).click();
     
-    // Wait for redirect to login
-    await this.page.waitForURL(/\/login/);
+    // Wait for redirect to welcome page
+    await this.page.waitForURL(/^\/($|\?)/);
   }
 }
 

@@ -15,6 +15,7 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
 
 // Services
 import { AuthService } from 'app/services/auth.service';
+import { CompanyService } from 'app/services/company.service';
 
 @Component({
   selector: 'app-company-create',
@@ -243,6 +244,7 @@ import { AuthService } from 'app/services/auth.service';
 export class CompanyCreateComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
+  private companyService = inject(CompanyService);
   private router = inject(Router);
   private messageService = inject(MessageService);
 
@@ -284,23 +286,49 @@ export class CompanyCreateComponent implements OnInit {
     this.isLoading = true;
 
     const formValue = this.companyForm.value;
-    
-    // TODO: Implementar serviço de criação de empresa
-    // this.companyService.createCompany(formValue).subscribe({...});
-    
-    // Por enquanto, apenas simula sucesso
-    setTimeout(() => {
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Sucesso',
-        detail: 'Empresa criada com sucesso!'
-      });
-      this.isLoading = false;
-      
-      setTimeout(() => {
-        this.router.navigate(['/home']);
-      }, 2000);
-    }, 1000);
+
+    const requestBody = {
+      CompanyBase: {
+        razao_social: formValue.razao_social,
+        nome_fantasia: formValue.nome_fantasia,
+        cnpj: formValue.cnpj?.replace(/[^\d]/g, ''),
+        email: formValue.email,
+        phone: formValue.phone?.replace(/[^\d]/g, ''),
+        id_address: null,
+        active: formValue.active ?? true
+      },
+      AddressBase: {
+        cep: '',
+        city: formValue.city || '',
+        estate: formValue.state || '',
+        adress: formValue.address || '',
+        number: 0,
+        neighborhood: '',
+        complement: null
+      }
+    };
+
+    this.companyService.create(requestBody).subscribe({
+      next: () => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Sucesso',
+          detail: 'Empresa criada com sucesso!'
+        });
+        this.isLoading = false;
+        setTimeout(() => {
+          this.router.navigate(['/home']);
+        }, 2000);
+      },
+      error: (error: any) => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Erro',
+          detail: error?.error?.detail || 'Erro ao criar empresa'
+        });
+        this.isLoading = false;
+      }
+    });
   }
 
   onCancel() {

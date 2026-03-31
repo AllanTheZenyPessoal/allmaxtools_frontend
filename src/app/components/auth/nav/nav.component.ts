@@ -163,6 +163,28 @@ export class NavComponent implements OnInit {
         }
       );
     }
+
+    // Parceiros menu items (Admin, User and SuperAdmin)
+    if (role === UserRole.ADMIN || role === UserRole.USER || role === UserRole.SUPER_ADMIN) {
+      this.menuItems.push(
+        {
+          label: 'Parceiros',
+          icon: 'pi pi-users',
+          items: [
+            {
+              label: 'Novo Parceiro',
+              icon: 'pi pi-user-plus',
+              routerLink: ['/business-partner']
+            },
+            {
+              label: 'Lista de Parceiros',
+              icon: 'pi pi-list',
+              routerLink: ['/partner-list']
+            }
+          ]
+        }
+      );
+    }
     
     // Admin menu items (company-specific user management)
     console.log('🔍 Nav Debug - Checking ADMIN role:', role === UserRole.ADMIN);
@@ -193,6 +215,22 @@ export class NavComponent implements OnInit {
     if (role === UserRole.SUPER_ADMIN) {
       console.log('✅ Nav Debug - Adding SUPER_ADMIN menu items');
       this.menuItems.push(
+        {
+          label: 'Empresas',
+          icon: 'pi pi-building',
+          items: [
+            {
+              label: 'Nova Empresa',
+              icon: 'pi pi-plus',
+              routerLink: ['/company-create']
+            },
+            {
+              label: 'Lista de Empresas',
+              icon: 'pi pi-list',
+              routerLink: ['/company-list']
+            }
+          ]
+        },
         {
           label: 'Administração',
           icon: 'pi pi-cog',
@@ -237,6 +275,22 @@ export class NavComponent implements OnInit {
           icon: 'pi pi-list',
           routerLink: ['/sales-list'],
           title: 'Lista de Pedidos'
+        }
+      );
+    }
+
+    // Parceiros collapsed menu items (Admin, User and SuperAdmin)
+    if (role === UserRole.ADMIN || role === UserRole.USER || role === UserRole.SUPER_ADMIN) {
+      this.collapsedMenuItems.push(
+        {
+          icon: 'pi pi-user-plus',
+          routerLink: ['/business-partner'],
+          title: 'Novo Parceiro'
+        },
+        {
+          icon: 'pi pi-users',
+          routerLink: ['/partner-list'],
+          title: 'Lista de Parceiros'
         }
       );
     }
@@ -291,6 +345,11 @@ export class NavComponent implements OnInit {
     // SuperAdmin menu items
     if (role === UserRole.SUPER_ADMIN) {
       this.collapsedMenuItems.push(
+        {
+          icon: 'pi pi-building',
+          routerLink: ['/company-list'],
+          title: 'Empresas'
+        },
         {
           icon: 'pi pi-users',
           routerLink: ['/user-management'],

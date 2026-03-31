@@ -20,9 +20,10 @@ const SUPERADMIN = {
 test.describe('Profile/Perfil Component E2E Tests', () => {
   
   test.beforeEach(async ({ page }) => {
-    // Login first
-    await page.goto('/login');
+    // Login first via welcome page dialog
+    await page.goto('/?login=true');
     await page.waitForLoadState('networkidle');
+    await expect(page.locator('p-dialog')).toBeVisible({ timeout: 5000 });
     await page.locator('p-button[type="submit"]').click();
     await expect(page).toHaveURL(/\/home/, { timeout: 15000 });
   });

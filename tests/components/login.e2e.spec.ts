@@ -1,14 +1,15 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * E2E Tests for Login Component
+ * E2E Tests for Welcome Page + Login Dialog
  * Location: src/app/components/noauth/login/
  * 
  * Test scenarios:
- * 1. Login with valid superadmin credentials
- * 2. Login failure with invalid credentials
- * 3. Login page accessibility
- * 4. Form validation
+ * 1. Welcome page displays correctly
+ * 2. Login dialog opens and works
+ * 3. Login with valid superadmin credentials
+ * 4. Login failure with invalid credentials
+ * 5. Form validation
  */
 
 const SUPERADMIN = {
@@ -16,16 +17,32 @@ const SUPERADMIN = {
   password: '123123123'
 };
 
-test.describe('Login Component E2E Tests', () => {
+test.describe('Welcome Page & Login Dialog E2E Tests', () => {
   
   test.beforeEach(async ({ page }) => {
-    await page.goto('/login');
+    await page.goto('/');
     await page.waitForLoadState('networkidle');
   });
 
-  test('should display login form with all elements', async ({ page }) => {
-    // Card container
-    await expect(page.locator('p-card')).toBeVisible();
+  test('should display welcome page with navbar and hero', async ({ page }) => {
+    // Navbar elements
+    await expect(page.locator('.welcome-navbar')).toBeVisible();
+    await expect(page.locator('.brand-name')).toContainText('AllMaxTools');
+    await expect(page.locator('[data-testid="navbar-login-btn"]')).toBeVisible();
+    
+    // Hero section
+    await expect(page.locator('.hero-title')).toBeVisible();
+    await expect(page.locator('[data-testid="hero-cta-btn"]')).toBeVisible();
+    
+    // Features section
+    await expect(page.locator('.feature-card')).toHaveCount(3);
+  });
+
+  test('should open login dialog from navbar button', async ({ page }) => {
+    await page.locator('[data-testid="navbar-login-btn"]').click();
+    
+    // Dialog should be visible
+    await expect(page.locator('p-dialog')).toBeVisible();
     
     // Email input
     await expect(page.locator('#email')).toBeVisible();
@@ -40,7 +57,16 @@ test.describe('Login Component E2E Tests', () => {
     await expect(page.locator('p-button[type="submit"]')).toContainText('Entrar');
   });
 
+  test('should open login dialog from hero CTA button', async ({ page }) => {
+    await page.locator('[data-testid="hero-cta-btn"]').click();
+    await expect(page.locator('p-dialog')).toBeVisible();
+    await expect(page.locator('#email')).toBeVisible();
+  });
+
   test('should have pre-filled credentials for testing', async ({ page }) => {
+    await page.locator('[data-testid="navbar-login-btn"]').click();
+    await expect(page.locator('p-dialog')).toBeVisible();
+    
     const emailValue = await page.locator('#email').inputValue();
     expect(emailValue).toBe(SUPERADMIN.email);
     
@@ -49,6 +75,10 @@ test.describe('Login Component E2E Tests', () => {
   });
 
   test('should login successfully with superadmin credentials', async ({ page }) => {
+    // Open dialog
+    await page.locator('[data-testid="navbar-login-btn"]').click();
+    await expect(page.locator('p-dialog')).toBeVisible();
+    
     // Click submit with pre-filled credentials
     await page.locator('p-button[type="submit"]').click();
     
@@ -60,6 +90,10 @@ test.describe('Login Component E2E Tests', () => {
   });
 
   test('should login with manually entered credentials', async ({ page }) => {
+    // Open dialog
+    await page.locator('[data-testid="navbar-login-btn"]').click();
+    await expect(page.locator('p-dialog')).toBeVisible();
+    
     // Clear and re-enter credentials
     await page.locator('#email').clear();
     await page.locator('#email').fill(SUPERADMIN.email);
@@ -74,8 +108,12 @@ test.describe('Login Component E2E Tests', () => {
     await expect(page).toHaveURL(/\/home/, { timeout: 15000 });
   });
 
-  test('should show error for invalid email', async ({ page }) => {
-    // Enter invalid email
+  test('should show error for invalid credentials', async ({ page }) => {
+    // Open dialog
+    await page.locator('[data-testid="navbar-login-btn"]').click();
+    await expect(page.locator('p-dialog')).toBeVisible();
+    
+    // Enter invalid credentials
     await page.locator('#email').clear();
     await page.locator('#email').fill('invalid@email.com');
     
@@ -85,12 +123,16 @@ test.describe('Login Component E2E Tests', () => {
     // Submit
     await page.locator('p-button[type="submit"]').click();
     
-    // Should show error message or remain on login page
+    // Should stay on page with dialog open
     await page.waitForTimeout(2000);
-    await expect(page).toHaveURL(/\/login/);
+    await expect(page).toHaveURL(/^\/$|\/\?/);
   });
 
   test('should show error for wrong password', async ({ page }) => {
+    // Open dialog  
+    await page.locator('[data-testid="navbar-login-btn"]').click();
+    await expect(page.locator('p-dialog')).toBeVisible();
+    
     // Enter correct email but wrong password
     await page.locator('#email').clear();
     await page.locator('#email').fill(SUPERADMIN.email);
@@ -101,37 +143,41 @@ test.describe('Login Component E2E Tests', () => {
     // Submit
     await page.locator('p-button[type="submit"]').click();
     
-    // Should remain on login page (wrong password)
+    // Should remain on welcome page
     await page.waitForTimeout(2000);
-    await expect(page).toHaveURL(/\/login/);
-  });
-
-  test('should disable submit button when form is empty', async ({ page }) => {
-    // Clear all fields
-    await page.locator('#email').clear();
-    await page.locator('p-password input').clear();
-    
-    // Submit button should exist (may not be disabled in all implementations)
-    const submitButton = page.locator('p-button[type="submit"]');
-    await expect(submitButton).toBeVisible();
+    await expect(page).toHaveURL(/^\/$|\/\?/);
   });
 
   test('should have password toggle visibility', async ({ page }) => {
+    // Open dialog
+    await page.locator('[data-testid="navbar-login-btn"]').click();
+    await expect(page.locator('p-dialog')).toBeVisible();
+    
     // Check if password toggle icon exists
     const toggleIcon = page.locator('p-password .p-password-toggle-mask-icon, p-password .pi-eye, p-password .pi-eye-slash');
     await expect(toggleIcon).toBeVisible();
   });
 
   test('should redirect logged-in user to home', async ({ page }) => {
-    // First login
+    // First login via dialog
+    await page.locator('[data-testid="navbar-login-btn"]').click();
     await page.locator('p-button[type="submit"]').click();
     await expect(page).toHaveURL(/\/home/, { timeout: 15000 });
     
-    // Try to go back to login
-    await page.goto('/login');
+    // Try to go back to welcome page
+    await page.goto('/');
     
     // Should redirect to home since already logged in
     await expect(page).toHaveURL(/\/home/, { timeout: 5000 });
+  });
+
+  test('should auto-open login dialog with ?login=true query param', async ({ page }) => {
+    await page.goto('/?login=true');
+    await page.waitForLoadState('networkidle');
+    
+    // Dialog should be visible automatically
+    await expect(page.locator('p-dialog')).toBeVisible();
+    await expect(page.locator('#email')).toBeVisible();
   });
 
 });
