@@ -163,44 +163,5 @@
         </p-button>
       </div>
     </p-tabPanel>
-
-    <!-- Tab Informações da Empresa -->
-    <p-tabPanel header="Informações da Empresa" leftIcon="pi pi-building">
-      <div class="company-info" *ngIf="companyInfo">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          <div class="info-card">
-            <div class="info-label">Nome da Empresa</div>
-            <div class="info-value">{{ companyInfo.name || 'Não informado' }}</div>
-          </div>
-
-          <div class="info-card">
-            <div class="info-label">CNPJ</div>
-            <div class="info-value">{{ companyInfo.cnpj || 'Não informado' }}</div>
-          </div>
-
-          <div class="info-card">
-            <div class="info-label">Email da Empresa</div>
-            <div class="info-value">{{ companyInfo.email || 'Não informado' }}</div>
-          </div>
-
-          <div class="info-card">
-            <div class="info-label">Telefone</div>
-            <div class="info-value">{{ companyInfo.phone || 'Não informado' }}</div>
-          </div>
-
-          <div class="info-card md:col-span-2">
-            <div class="info-label">Endereço</div>
-            <div class="info-value">{{ companyInfo.address || 'Não informado' }}</div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="no-company" *ngIf="!companyInfo">
-        <i class="pi pi-building text-5xl text-gray-300 mb-4"></i>
-        <p class="text-gray-500">Você não está vinculado a nenhuma empresa.</p>
-      </div>
-    </p-tabPanel>
   </p-tabView>
 </div>

@@ -1,13 +1,14 @@
 {
   "name": "prototype",
   "version": "0.0.0",
+  "main": "electron/main.js",
   "scripts": {
     "ng": "ng",
     "env:generate": "node generate-env.js",
     "prestart": "npm run env:generate",
     "start": "ng serve",
     "prebuild": "npm run env:generate",
-    "build": "ng build",
+    "build": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:e2e": "npx playwright test",
@@ -19,11 +20,14 @@
     "test:e2e:users": "npx playwright test tests/components/user-management.e2e.spec.ts tests/components/perfil.e2e.spec.ts",
     "test:e2e:sales": "npx playwright test tests/components/sales-order.e2e.spec.ts tests/components/sales-list.e2e.spec.ts",
     "test:e2e:flow": "npx playwright test tests/e2e-complete-flow.spec.ts",
-    "serve:ssr:prototype": "node dist/prototype/server/server.mjs",
     "backend:install": "cd backend && pip install -r requirements.txt",
     "backend:dev": "cd backend && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
     "backend:start": "cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8000",
-    "dev": "concurrently \"npm run start\" \"npm run backend:dev\"",
+    "electron:dev": "concurrently \"npm run start\" \"npx wait-on http://localhost:4200 && npx electron .\"",
+    "electron:build": "npm run build && npx electron-builder build --win",
+    "electron:build:linux": "npm run build && npx electron-builder build --linux",
+    "electron:build:mac": "npm run build && npx electron-builder build --mac",
+    "dev": "npm run electron:dev",
     "setup": "npm install && npm run backend:install"
   },
   "private": true,
@@ -36,13 +40,10 @@
     "@angular/forms": "^19.0.0",
     "@angular/platform-browser": "^19.0.0",
     "@angular/platform-browser-dynamic": "^19.0.0",
-    "@angular/platform-server": "^19.0.0",
     "@angular/router": "^19.0.0",
-    "@angular/ssr": "^19.0.0",
     "@primeng/themes": "^20.3.0",
     "animate.css": "^4.1.1",
     "chart.js": "^4.4.1",
-    "express": "^4.18.2",
     "ngx-mask": "^17.0.4",
     "primeflex": "^3.3.1",
     "primeicons": "^7.0.0",
@@ -56,12 +57,13 @@
     "@angular/cli": "^19.0.0",
     "@angular/compiler-cli": "^19.0.0",
     "@playwright/test": "^1.57.0",
-    "@types/express": "^4.17.17",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",
     "autoprefixer": "^10.4.22",
     "concurrently": "^8.2.2",
     "dotenv": "^17.2.3",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
@@ -70,6 +72,36 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
-    "typescript": "~5.6.0"
+    "typescript": "~5.6.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.allmaxtools.app",
+    "productName": "AllMaxTools",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/prototype/browser/**/*",
+      "electron/**/*"
+    ],
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "src/favicon.ico"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "src/favicon.ico"
+    }
   }
 }

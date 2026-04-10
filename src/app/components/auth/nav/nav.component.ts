@@ -40,6 +40,10 @@ export class NavComponent implements OnInit {
   // Layout control
   sidebarVisible = true;
   sidebarCollapsed = false;
+
+  // Electron window controls
+  isElectron = !!(window as any).electronAPI?.isElectron;
+  isMaximized = false;
   
   // User info
   currentUser: any;
@@ -55,6 +59,13 @@ export class NavComponent implements OnInit {
   collapsedMenuItems: MenuItem[] = [];
   
   ngOnInit() {
+    // Listen for Electron maximize state changes
+    if (this.isElectron) {
+      (window as any).electronAPI.onMaximized((maximized: boolean) => {
+        this.isMaximized = maximized;
+      });
+    }
+
     // Get current user
     this.currentUser = this.authService.getCurrentUser();
     if (this.currentUser) {
@@ -78,12 +89,6 @@ export class NavComponent implements OnInit {
   setupNavigationMenu() {
     const role = this.currentUser?.role;
     
-    // Debug logging
-    console.log('🔍 Nav Debug - Current user:', this.currentUser);
-    console.log('🔍 Nav Debug - User role:', role);
-    console.log('🔍 Nav Debug - UserRole.ADMIN:', UserRole.ADMIN);
-    console.log('🔍 Nav Debug - UserRole.SUPER_ADMIN:', UserRole.SUPER_ADMIN);
-    
     // Common menu items
     this.menuItems = [
       {
@@ -92,104 +97,15 @@ export class NavComponent implements OnInit {
         items: [
           {
             label: 'Home',
-            icon: 'pi pi-users',
+            icon: 'pi pi-home',
             routerLink: ['/home']
           },
         ]
       }
     ];
-    
-    // // Partner menu items
-    // if (role === UserRole.PARTNER || role === UserRole.SUPER_ADMIN) {
-    //   this.menuItems.push(
-    //     {
-    //       label: 'Vendas',
-    //       icon: 'pi pi-shopping-cart',
-    //       items: [
-    //         {
-    //           label: 'Novo Pedido',
-    //           icon: 'pi pi-plus',
-    //           routerLink: ['/sales-order']
-    //         },
-    //         {
-    //           label: 'Lista de Pedidos',
-    //           icon: 'pi pi-list',
-    //           routerLink: ['/sales-list']
-    //         }
-    //       ]
-    //     },
-    //     {
-    //       label: 'Parceiros',
-    //       icon: 'pi pi-users',
-    //       items: [
-    //         {
-    //           label: 'Novo Parceiro',
-    //           icon: 'pi pi-user-plus',
-    //           routerLink: ['/business-partner']
-    //         },
-    //         {
-    //           label: 'Lista de Parceiros',
-    //           icon: 'pi pi-list',
-    //           routerLink: ['/partner-list']
-    //         }
-    //       ]
-    //     },
-    //     {
-    //       label: 'Dashboard Partner',
-    //       icon: 'pi pi-chart-line',
-    //       routerLink: ['/partner-dashboard']
-    //     }
-    //   );
-    // }
 
-    // Sales menu items (Admin, User and SuperAdmin)
-    if (role === UserRole.ADMIN || role === UserRole.USER || role === UserRole.SUPER_ADMIN) {
-      this.menuItems.push(
-        {
-          label: 'Vendas',
-          icon: 'pi pi-shopping-cart',
-          items: [
-            {
-              label: 'Novo Pedido',
-              icon: 'pi pi-plus',
-              routerLink: ['/sales-order']
-            },
-            {
-              label: 'Lista de Pedidos',
-              icon: 'pi pi-list',
-              routerLink: ['/sales-list']
-            }
-          ]
-        }
-      );
-    }
-
-    // Parceiros menu items (Admin, User and SuperAdmin)
-    if (role === UserRole.ADMIN || role === UserRole.USER || role === UserRole.SUPER_ADMIN) {
-      this.menuItems.push(
-        {
-          label: 'Parceiros',
-          icon: 'pi pi-users',
-          items: [
-            {
-              label: 'Novo Parceiro',
-              icon: 'pi pi-user-plus',
-              routerLink: ['/business-partner']
-            },
-            {
-              label: 'Lista de Parceiros',
-              icon: 'pi pi-list',
-              routerLink: ['/partner-list']
-            }
-          ]
-        }
-      );
-    }
-    
-    // Admin menu items (company-specific user management)
-    console.log('🔍 Nav Debug - Checking ADMIN role:', role === UserRole.ADMIN);
+    // Admin menu items
     if (role === UserRole.ADMIN) {
-      console.log('✅ Nav Debug - Adding ADMIN menu items');
       this.menuItems.push(
         {
           label: 'Gerenciamento',
@@ -211,26 +127,8 @@ export class NavComponent implements OnInit {
     }
 
     // SuperAdmin menu items
-    console.log('🔍 Nav Debug - Checking SUPER_ADMIN role:', role === UserRole.SUPER_ADMIN);
     if (role === UserRole.SUPER_ADMIN) {
-      console.log('✅ Nav Debug - Adding SUPER_ADMIN menu items');
       this.menuItems.push(
-        {
-          label: 'Empresas',
-          icon: 'pi pi-building',
-          items: [
-            {
-              label: 'Nova Empresa',
-              icon: 'pi pi-plus',
-              routerLink: ['/company-create']
-            },
-            {
-              label: 'Lista de Empresas',
-              icon: 'pi pi-list',
-              routerLink: ['/company-list']
-            }
-          ]
-        },
         {
           label: 'Administração',
           icon: 'pi pi-cog',
@@ -254,7 +152,6 @@ export class NavComponent implements OnInit {
   setupCollapsedNavigationMenu() {
     const role = this.currentUser?.role;
     
-    // Common menu items - only icons, no submenus
     this.collapsedMenuItems = [
       {
         icon: 'pi pi-home',
@@ -262,69 +159,6 @@ export class NavComponent implements OnInit {
         title: 'Dashboard'
       }
     ];
-
-    // Sales menu items (Admin, User and SuperAdmin)
-    if (role === UserRole.ADMIN || role === UserRole.USER || role === UserRole.SUPER_ADMIN) {
-      this.collapsedMenuItems.push(
-        {
-          icon: 'pi pi-plus',
-          routerLink: ['/sales-order'],
-          title: 'Novo Pedido'
-        },
-        {
-          icon: 'pi pi-list',
-          routerLink: ['/sales-list'],
-          title: 'Lista de Pedidos'
-        }
-      );
-    }
-
-    // Parceiros collapsed menu items (Admin, User and SuperAdmin)
-    if (role === UserRole.ADMIN || role === UserRole.USER || role === UserRole.SUPER_ADMIN) {
-      this.collapsedMenuItems.push(
-        {
-          icon: 'pi pi-user-plus',
-          routerLink: ['/business-partner'],
-          title: 'Novo Parceiro'
-        },
-        {
-          icon: 'pi pi-users',
-          routerLink: ['/partner-list'],
-          title: 'Lista de Parceiros'
-        }
-      );
-    }
-
-    // Partner menu items - flatten submenus to individual items
-    if (role === UserRole.PARTNER) {
-      this.collapsedMenuItems.push(
-        // {
-        //   icon: 'pi pi-plus',
-        //   routerLink: ['/sales-order'],
-        //   title: 'Novo Pedido'
-        // },
-        // {
-        //   icon: 'pi pi-list',
-        //   routerLink: ['/sales-list'],
-        //   title: 'Lista de Pedidos'
-        // },
-        {
-          icon: 'pi pi-user-plus',
-          routerLink: ['/business-partner'],
-          title: 'Novo Parceiro'
-        },
-        {
-          icon: 'pi pi-users',
-          routerLink: ['/partner-list'],
-          title: 'Lista de Parceiros'
-        },
-        // {
-        //   icon: 'pi pi-chart-line',
-        //   routerLink: ['/partner-dashboard'],
-        //   title: 'Dashboard Partner'
-        // }
-      );
-    }
 
     // Admin collapsed menu items
     if (role === UserRole.ADMIN) {
@@ -345,11 +179,6 @@ export class NavComponent implements OnInit {
     // SuperAdmin menu items
     if (role === UserRole.SUPER_ADMIN) {
       this.collapsedMenuItems.push(
-        {
-          icon: 'pi pi-building',
-          routerLink: ['/company-list'],
-          title: 'Empresas'
-        },
         {
           icon: 'pi pi-users',
           routerLink: ['/user-management'],
@@ -414,6 +243,11 @@ export class NavComponent implements OnInit {
   logout() {
     this.authService.logout();
   }
+
+  // Electron window controls
+  windowMinimize() { (window as any).electronAPI?.minimize(); }
+  windowMaximize() { (window as any).electronAPI?.maximize(); }
+  windowClose() { (window as any).electronAPI?.close(); }
 
   // Debug methods
   getDebugToken(): string {

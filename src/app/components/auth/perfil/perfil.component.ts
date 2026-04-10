@@ -14,7 +14,6 @@ import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { MessageService, ConfirmationService, MenuItem } from 'primeng/api';
 import { AuthService } from 'app/services';
 import { UserService } from 'app/services/user.service';
-import { CompanyService } from 'app/services/company.service';
 
 @Component({
   selector: 'app-perfil',
@@ -40,7 +39,6 @@ export class PerfilComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private userService = inject(UserService);
-  private companyService = inject(CompanyService);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
   private router = inject(Router);
@@ -85,7 +83,6 @@ export class PerfilComponent implements OnInit {
       ];
       this.currentUser = this.authService.getCurrentUser();
       this.loadUserProfile();
-      this.loadCompanyInfo();
     }
   }
 
@@ -106,7 +103,6 @@ export class PerfilComponent implements OnInit {
           email: user.email,
           phone: user.phone || ''
         });
-        this.loadCompanyInfoForUser(user.company_id);
         this.loading = false;
       },
       error: (error: any) => {
@@ -131,40 +127,7 @@ export class PerfilComponent implements OnInit {
     }
   }
 
-  loadCompanyInfoForUser(companyId: number | null) {
-    if (companyId) {
-      this.companyService.getById(companyId).subscribe({
-        next: (company) => {
-          this.companyInfo = {
-            name: company.nome_fantasia || company.razao_social,
-            cnpj: company.cnpj,
-            email: company.email,
-            phone: company.phone
-          };
-        },
-        error: () => { this.companyInfo = null; }
-      });
-    } else {
-      this.companyInfo = null;
-    }
-  }
 
-  loadCompanyInfo() {
-    const companyId = this.authService.getUserCompanyId();
-    if (companyId) {
-      this.companyService.getById(companyId).subscribe({
-        next: (company) => {
-          this.companyInfo = {
-            name: company.nome_fantasia || company.razao_social,
-            cnpj: company.cnpj,
-            email: company.email,
-            phone: company.phone
-          };
-        },
-        error: () => { this.companyInfo = null; }
-      });
-    }
-  }
 
   passwordsMatch(): boolean {
     const newPassword = this.profileForm.get('newPassword')?.value;

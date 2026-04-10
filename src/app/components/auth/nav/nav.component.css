@@ -155,3 +155,39 @@
   background: #f3f4f6 !important;
   color: #4b5563 !important;
 }
+
+/* ===== Electron Window Controls ===== */
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: 0.5rem;
+  border-left: 1px solid #e5e7eb;
+  padding-left: 0.5rem;
+}
+
+.window-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  font-size: 0.8rem;
+  -webkit-app-region: no-drag;
+}
+
+.window-btn:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.window-btn-close:hover {
+  background: #ef4444;
+  color: white;
+}
